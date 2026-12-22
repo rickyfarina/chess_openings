@@ -6,6 +6,12 @@ offline after the first visit.
 
 What it does and why: [docs/PRD.md](docs/PRD.md).
 
+**Use it: https://rickyfarina.github.io/chess_openings/**
+
+On an iPhone, open that link in Safari, tap Share, then Add to Home Screen.
+
+Every push to `main` is tested and then published there automatically.
+
 ## Run it on your computer
 
 You need [Node.js](https://nodejs.org) (the LTS version). In a terminal, inside this
