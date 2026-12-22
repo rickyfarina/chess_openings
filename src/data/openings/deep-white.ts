@@ -107,7 +107,7 @@ Be3 Challenges the bishop that gives Black all the play.
 Bb6
 Nbd2 Breaks the effect of the pin by adding protection to f3.`,
       middlegame:
-        'You are a healthy pawn up, and Black\'s king is stuck in the centre. Black\'s activity on the f-file is the only compensation. Once it fades, you are simply winning.',
+        'You are a healthy pawn up, and Black\'s king is stuck in the centre. Black\'s activity on the f-file is the only compensation. Once it fades, you are clearly better.',
       yourPlans: [
         'Play h3 to question the g4 bishop.',
         'Castle once the f-file pressure is under control.',
@@ -390,14 +390,14 @@ Rc1 Takes the open file.`,
         'A model isolated-pawn position. Your knight holds d4 and the g2 bishop aims at d5. Black has active pieces, so keep control before you try to win the pawn.',
       yourPlans: [
         'Trade on c6 at a good moment, then play against the c6 and d5 pawns.',
-        'Occupy c5 with a piece.',
+        'After trading on c6, use the c5 square for a bishop or knight.',
         'Add pressure on d5 with Qb3 and a rook on d1.',
       ],
       theirPlans: [
         'Use the e-file and the e4 square.',
         'Attack with ...Bg4 and ...Qd7, aiming at h3.',
       ],
-      arrows: ['d4c6', 'e3c5', 'd1b3'],
+      arrows: ['d4c6', 'd1b3'],
     },
     {
       id: 'qg-albin',

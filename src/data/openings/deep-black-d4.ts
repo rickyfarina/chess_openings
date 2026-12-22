@@ -107,7 +107,7 @@ O-O Everything is developed.
 Re1 Prepares e4.
 Ne4 Stop it by occupying the square.
 Qb3
-Qb6 Offers a queen trade that improves your structure if accepted.`,
+Qb6 Offers a queen trade. Recapturing with the a-pawn would open your rook's file.`,
       middlegame:
         'You control e4 and have no weaknesses. White has slightly more space but no clear break. A comfortable version of the Slav.',
       yourPlans: [
@@ -148,7 +148,7 @@ g6 Forced, and it gains time on the queen.
 Qg4
 Be7 Attacks the g5 knight and prepares to castle if it is safe.`,
       middlegame:
-        'You have an extra pawn, connected passed-pawn chances and the d5 square. White has dark-square weaknesses to aim at. Defend carefully and you are clearly better.',
+        'You have an extra pawn, connected passed-pawn chances and the d5 square. White will aim at the dark squares around your king. Defend carefully and you are clearly better.',
       yourPlans: [
         'Put a bishop or knight on d5, where nothing can move it.',
         'Trade the g5 knight to ease the pressure.',
@@ -186,7 +186,7 @@ O-O King safe. You will win c5 back later.
 Qb3
 Qc7 Avoids a queen trade and supports ...e5.`,
       middlegame:
-        'White is a pawn up with a broken structure and an uncastled king. The c5 pawn is weak and you have better development.',
+        'White is a pawn up with a broken structure and an uncastled king. The c5 pawn is weak and you have already castled.',
       yourPlans: [
         'Regain c5 with ...Nd7 and ...Nxc5.',
         'Fix the centre with ...e5.',
@@ -219,7 +219,7 @@ Ne8 Avoids the pin with Bg5 and prepares ...f5. A famous idea.
 O-O
 Ba6 Attacks c4.`,
       middlegame:
-        'A clear strategic battle. White attacks on the kingside with f4-f5, and you win the c4 pawn. Don\'t forget to defend while you collect it.',
+        'A clear strategic battle. White attacks on the kingside with f4-f5, and you go after the c4 pawn. Don\'t forget to defend while you collect it.',
       yourPlans: [
         'Attack c4 again with ...Na5.',
         'Stop White\'s attack with ...f5.',
@@ -227,7 +227,7 @@ Ba6 Attacks c4.`,
       ],
       theirPlans: [
         'Push f4 and f5 at speed.',
-        'Bring the queen and rook to the h-file.',
+        'Bring the queen and a rook over to the kingside.',
       ],
       arrows: ['c6a5', 'a6c4', 'f7f5'],
     },
@@ -442,7 +442,7 @@ Na5 Hits the bishop.
 Be2
 Be6 Takes control of d5, the square in front of the isolated pawn.`,
       middlegame:
-        'You have a comfortable game against the isolated d4 pawn. Your bishop on g7 already attacks it, and d5 is firmly yours.',
+        'You have a comfortable game against the isolated d4 pawn. Your g7 bishop hits it as soon as the f6 knight moves, and d5 is firmly yours.',
       yourPlans: [
         'Blockade with ...Nd5 or ...Bd5.',
         'Use the c-file with ...Rc8.',
@@ -478,7 +478,7 @@ Re8 Prepares ...e5.
 Re1
 e5 The freeing break.
 d5
-Na5 Heads for c4 and pressures d5.`,
+Na5 Heads for c4.`,
       middlegame:
         'White\'s d5 pawn gains space but can become weak. You have the c4 square and a good g7 bishop, with ...c6 as the next step.',
       yourPlans: [

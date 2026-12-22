@@ -80,7 +80,7 @@ e6 Prevents doubled pawns after Bxf6 and keeps the centre flexible.
 f4 Threatens e5.
 Be7 Breaks the pin.
 Qf3
-Qc7 Covers e5 and occupies the c-file. This must come before ...b5.
+Qc7 Backs up d6 and occupies the c-file. This must come before ...b5.
 O-O-O
 Nbd7 Supports f6 and gives you a second guard on e5.
 g4

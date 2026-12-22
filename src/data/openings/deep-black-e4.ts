@@ -181,7 +181,7 @@ b5 Gains space and prepares ...Bb7.
 O-O
 Be7 Develop first. The e4 pawn can't be attacked safely yet.
 Qf3
-Qc7 Covers e5 and g3 and prepares pressure on the c-file.
+Qc7 Supports d6 and takes the half-open c-file.
 Qg3
 O-O Castle into it. The attack can be held.
 Bh6
@@ -348,7 +348,7 @@ Be7 Next comes castling.`,
 Nc3
 d5 The same idea as always.
 Nf3
-Bg4 The right bishop move here. On f5 it would run into trouble.
+Bg4 The right plan here. Taking on e4 and playing ...Bf5 runs into trouble.
 h3
 Bxf3 Trade. Your remaining pawns go on light squares, so you won't miss the bishop.
 Qxf3
@@ -441,7 +441,7 @@ e6 Now close the diagonal.
 Ngf3
 Bxf3 Trade before it can be chased.
 Nxf3
-Bd6 Trade White's good bishop as well.
+Bd6 Offer to trade the active f4 bishop.
 Bxd6
 Qxd6 The queen is centralised.
 O-O
@@ -638,9 +638,9 @@ Re8 Pressures e4 and sets up discovered attacks on the queen.
 Bg5
 h6 Ask the bishop at once.`,
       middlegame:
-        'You have active pieces and pressure on e4. White\'s queen on d4 is awkwardly opposite your g7 bishop, which gives you tactical chances with every knight move.',
+        'You have active pieces and pressure on e4. White\'s queen on d4 is awkwardly opposite your g7 bishop, which gives you tactical chances once the g5 bishop stops pinning your knight.',
       yourPlans: [
-        'Look for ...Nxe4 or ...Nd7, uncovering the g7 bishop.',
+        'When the pin is gone, move the f6 knight with gain of time to uncover the g7 bishop.',
         'Develop with ...Be6 and gain time with ...c6.',
         'If White takes on f6, use the bishop pair and dark squares.',
       ],
