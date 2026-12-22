@@ -1,6 +1,6 @@
 # PRD: Chess Openings Trainer
 
-Status: v1.2 · Last updated: 2026-12-22
+Status: v1.3 · Last updated: 2026-12-22
 
 ## 1. Problem
 
@@ -50,8 +50,8 @@ It is a personal tool. No accounts, payments or social features.
 
 ### 5.1 Content
 
-- 18 openings, 102 lines. Each opening has main lines to start with and at least two
-  further sidelines for a deeper dive (5 to 8 lines per opening).
+- 18 openings, 121 lines. Each opening has main lines to start with and at least two
+  further sidelines for a deeper dive (5 to 11 lines per opening).
   - **White:** Italian, Ruy Lopez, Scotch, Queen's Gambit, London, Catalan,
     English.
   - **Black against 1.e4:** 1...e5, Najdorf Sicilian, Caro-Kann, French,
@@ -89,7 +89,7 @@ Lines move through fixed intervals: **1, 3, 7, 14, 30, 60 days**.
 | Two or more slips | Back to the start, due again immediately |
 
 Fixed intervals are deliberately simpler than an adaptive algorithm. They are
-predictable, and with ~100 lines the extra precision would not be noticeable.
+predictable, and with ~120 lines the extra precision would not be noticeable.
 
 ### 5.4 Progress
 
@@ -142,6 +142,9 @@ plans are the best way to explain a position, so those remain editorial.
   Scandinavian.
 - **v1.2 (done):** 48 more sidelines, with main lines and sidelines separated on each
   opening page and in the mixed drill.
+- **v1.3 (done):** coverage for club play. Replies that were common in about 8,000 public
+  Lichess games rated 1600-2150 but missing from the app were added, rarely played endings
+  were re-routed, and every move was compared with the Lichess masters database.
 - **Next:** more lines for the openings you actually use.
 - **v2 candidates:** play on against an engine from the end of a line; import games
   from Lichess or Chess.com and show where you left your preparation; sync.

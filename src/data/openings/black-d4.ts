@@ -60,7 +60,7 @@ g5 The attack begins. Speed matters more than anything now.`,
         'Open the c-file with cxd6 and Rc1, then invade with Nb5.',
         'Hold the kingside with minimal force, often with Be1-f2.',
       ],
-      arrows: ['g5g4', 'h7h5', 'e7g6'],
+      arrows: ['h7h5', 'e7g6'],
       moment: {
         at: '7.O-O',
         san: 'dxe5',

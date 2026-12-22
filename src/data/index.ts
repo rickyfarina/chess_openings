@@ -5,6 +5,7 @@ import { catalan, english, london, queensGambit } from './openings/white-d4'
 import { caroKann, french, najdorf, openGames, pirc, scandinavian } from './openings/black-e4'
 import { grunfeld, kingsIndian, nimzoIndian, queensGambitDeclined, slav } from './openings/black-d4'
 
+import { clubLevel } from './openings/club-level'
 import { deepBlackD4 } from './openings/deep-black-d4'
 import { deepBlackE4 } from './openings/deep-black-e4'
 import { deepWhite } from './openings/deep-white'
@@ -65,7 +66,7 @@ export function isYourPly(line: Pick<Line, 'side'>, ply: number): boolean {
 const deepLines = { ...deepWhite, ...deepBlackE4, ...deepBlackD4 }
 
 export const openings: Opening[] = sources.map((source) =>
-  buildOpening({ ...source, lines: [...source.lines, ...(deepLines[source.id] ?? [])] }),
+  buildOpening({ ...source, lines: [...source.lines, ...(clubLevel[source.id] ?? []), ...(deepLines[source.id] ?? [])] }),
 )
 export const allLines: Line[] = openings.flatMap((o) => o.lines)
 

@@ -222,49 +222,49 @@ Ba6 Attacks c4.`,
         'A clear strategic battle. White attacks on the kingside with f4-f5, and you go after the c4 pawn. Don\'t forget to defend while you collect it.',
       yourPlans: [
         'Attack c4 again with ...Na5.',
-        'Stop White\'s attack with ...f5.',
-        'Take on c4 only when your king is safe.',
+        'Meet f4 with ...f5 to stop White\'s attack.',
+        'Don\'t take on c4 before the knight reaches a5, because White recaptures.',
       ],
       theirPlans: [
         'Push f4 and f5 at speed.',
         'Bring the queen and a rook over to the kingside.',
       ],
-      arrows: ['c6a5', 'a6c4', 'f7f5'],
+      arrows: ['c6a5'],
     },
     {
       id: 'nimzo-leningrad',
       name: 'Leningrad, 4.Bg5',
       kind: 'sideline',
-      summary: 'White pins back. Chase the bishop, close the centre and use the doubled pawns.',
+      summary: 'White pins back. Close the centre, use the doubled pawns and break the pin with ...g5.',
       moves: `
 Bg5
 h6 Ask the bishop to commit.
 Bh4
-c5 Hits d4 while White's queenside is loose.
+c5 Hits d4 while White's bishop is away from the queenside.
 d5
 d6 Keep the centre solid.
 e3
 Bxc3+ Double the pawns.
 bxc3
 e5 Close the position. Your knights will be better than the bishops.
-f3
+Qc2
+Qe7 Supports e5 and prepares to unpin.
+Nf3
 Nbd7 Supports e5 and f6.
-Bd3
-O-O Castle now that the centre is closed.
-e4
-Re8 Prepares to bring the knight to f8 and g6.`,
+Nd2
+g5 Breaks the pin. Your king is still uncastled, so this is not a weakness yet.`,
       middlegame:
-        'A closed position in which White\'s bishops have little to do and the c-pawns can\'t move. White has space on the kingside. Take your time.',
+        'A closed position in which White\'s bishops have little to do and the c-pawns can\'t move. You can choose where to put your king later.',
       yourPlans: [
-        'Play ...Nf8 and ...Ng6 to hit the h4 bishop and head for f4.',
-        'Start queenside play with ...a6 and ...b5.',
-        'Break the pin with ...g5 when your king allows it.',
+        'Put a knight on h5 to trade the g3 bishop.',
+        'Bring the king to safety on the queenside with ...Kd8-c7 or by castling long.',
+        'Consider ...e4 to take space when White plays f3 slowly.',
       ],
       theirPlans: [
-        'Regroup with Ne2-g3 and look at f5.',
-        'Open the b-file.',
+        'Fight for e4 with Bd3 and f3.',
+        'Open the kingside with h4.',
       ],
-      arrows: ['d7f8', 'a7a6'],
+      arrows: ['e5e4', 'f6h5'],
     },
   ],
 
@@ -348,7 +348,7 @@ Bf5 Controls e4 and completes your active set-up.`,
       id: 'kid-makogonov',
       name: 'Makogonov, 5.h3',
       kind: 'sideline',
-      summary: 'White prevents ...Bg4 and ...Ng4. Close the centre, secure c5 and play ...f5.',
+      summary: 'White prevents ...Bg4 and ...Ng4. Close the centre, secure c5 and prepare ...f5.',
       moves: `
 h3 A useful waiting move that prepares g4 too.
 O-O Castle and wait as well.
@@ -362,22 +362,20 @@ Be2
 Qe8 Unpins and prepares ...Nd7.
 Nd2
 Nd7 Frees the f-pawn.
-O-O
-f6 Push the bishop away first.
-Be3
-f5 The thematic break.`,
+a3
+f6 Push the bishop away first. Next comes ...f5.`,
       middlegame:
-        'A normal King\'s Indian structure with a good knight on its way to c5. White has space on the queenside, and you have the kingside.',
+        'A normal King\'s Indian structure. White has space on the queenside, and you have the kingside and the c5 square.',
       yourPlans: [
-        'Put a knight on c5 or f6.',
-        'Push ...f4 and ...g5 if the centre stays closed.',
-        'Trade on e4 when it gives you the f-file.',
+        'Play ...f5 once the bishop has moved.',
+        'Put a knight on c5.',
+        'Use ...Bh6 to trade your blocked bishop if White allows it.',
       ],
       theirPlans: [
-        'Take on f5 and use e4.',
-        'Expand with a3 and b4.',
+        'Prepare b4 with Rb1.',
+        'Meet ...f5 with exf5 or g4 to fight for e4.',
       ],
-      arrows: ['d7f6', 'a6c5', 'f5f4'],
+      arrows: ['f6f5', 'd7c5'],
     },
   ],
 

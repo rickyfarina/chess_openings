@@ -1,7 +1,7 @@
 # Chess Openings Trainer
 
 Learn chess openings, drill them from memory, and know what to do in the
-middlegame that follows. 18 openings, 102 lines. Works on phone and laptop, and
+middlegame that follows. 18 openings, 121 lines. Works on phone and laptop, and
 offline after the first visit.
 
 What it does and why: [docs/PRD.md](docs/PRD.md).

@@ -88,7 +88,7 @@ Nc3 Develops with an eye on b5 and d5. The rook on a1 is indirectly protected.`,
       id: 'italian-traxler',
       name: 'Traxler Counterattack',
       kind: 'sideline',
-      summary: 'You attack f7 and Black ignores it. Take with the bishop and keep your head.',
+      summary: 'You attack f7 and Black ignores it. Take with the bishop, castle and keep the extra pawn.',
       moves: `
 Nf6
 Ng5 Attacks f7 twice.
@@ -97,27 +97,27 @@ Bxf7+ The safest way to take. Nxf7 allows a dangerous bishop sacrifice on f2.
 Ke7
 Bd5 The bishop retreats to a strong post, and Black has lost castling.
 Rf8
-Nf3 Come back. The knight has done its job and f2 needs cover.
+O-O Castle straight away. It protects f2 and leaves only one king in danger.
 d6
-d3 Solid, and it opens the c1 bishop.
-Bg4
-Bxc6 Damages the pawns and removes a piece that was heading for d4.
+Bxc6 Removes the knight that wanted to jump to d4, and damages the pawns.
 bxc6
-Be3 Challenges the bishop that gives Black all the play.
-Bb6
-Nbd2 Breaks the effect of the pin by adding protection to f3.`,
+Nf3 The knight has done its job. Bring it back to guard the king.
+Bg4
+d3 Solid, and it opens the c1 bishop.
+Qe8
+Be3 Challenges the bishop that gives Black most of the play.`,
       middlegame:
-        'You are a healthy pawn up, and Black\'s king is stuck in the centre. Black\'s activity on the f-file is the only compensation. Once it fades, you are clearly better.',
+        'You are a healthy pawn up and Black\'s king is stuck in the centre. Black\'s activity on the kingside is the only compensation. Once it fades, you are clearly better.',
       yourPlans: [
+        'Finish development with Nbd2, which also protects f3.',
         'Play h3 to question the g4 bishop.',
-        'Castle once the f-file pressure is under control.',
-        'Trade dark-squared bishops, then use the weak c-pawns.',
+        'Trade dark-squared bishops, then play against the weak c-pawns.',
       ],
       theirPlans: [
-        'Use the half-open f-file and the pin on f3.',
+        'Swing the queen to g6 or h5 and use the pin on f3.',
         'Walk the king to safety with ...Kf7-g8.',
       ],
-      arrows: ['h2h3', 'e3b6'],
+      arrows: ['b1d2', 'h2h3', 'e3c5'],
     },
     {
       id: 'italian-hungarian',
@@ -187,7 +187,7 @@ Ne3 A perfect square, looking at both d5 and f5.`,
       middlegame:
         'A slow Ruy Lopez without the main-line theory. Your knight on e3 and the bishop on a2 control d5, so Black can\'t break there easily.',
       yourPlans: [
-        'Put a knight on f5 or d5.',
+        'Put a knight on f5.',
         'Use the c4 square, for example with Nc4.',
         'Later play c3 to open queenside lines.',
       ],
@@ -195,7 +195,7 @@ Ne3 A perfect square, looking at both d5 and f5.`,
         'Bring the a5 knight back through c6 to d4.',
         'Expand with ...c4 at a good moment.',
       ],
-      arrows: ['e3f5', 'e3d5'],
+      arrows: ['e3f5'],
     },
     {
       id: 'ruy-schliemann',
@@ -269,7 +269,7 @@ Bc2 Supports e4 again and keeps the bishop for the attack.`,
         'Regroup with ...g6 and ...Bg7.',
         'Expand with ...b5 and ...a5.',
       ],
-      arrows: ['g3f5', 'c1e3', 'h2h3'],
+      arrows: ['c1e3', 'h2h3'],
       moment: {
         at: '5.c3',
         san: 'd4',
@@ -285,77 +285,68 @@ Bc2 Supports e4 again and keeps the bishop for the attack.`,
       id: 'scotch-bb4',
       name: '4...Bb4+',
       kind: 'sideline',
-      summary: 'Black provokes c3 before retreating, so your knight loses that square. The rest is natural.',
+      summary: 'Black provokes c3 before retreating. You jump to f5, trade a bishop and build a space advantage.',
       moves: `
 Bb4+
 c3 Blocks with tempo and supports d4.
 Bc5
 Be3 Protects the knight and offers a trade.
 Bb6
-Bc4 Develops towards f7. The e4 pawn is safe enough for now.
+Nf5 Uncovers your bishop and attacks g7.
+Bxe3
+Nxe3 Recapture. The knight controls d5 and f5 from here.
 Nf6
-O-O Castle and let the rook support e4.
+f3 Holds e4 firmly.
 O-O
-Nd2 The knight can't use c3, so it goes here to cover e4.
-d5 Black's freeing break.
-exd5 Take, and play against what remains.
-Nxd5
-Nxc6 Damages Black's queenside before the pieces settle.
-bxc6
-Bxb6 Trades Black's active bishop.
-axb6`,
+c4 Clamps down on d5 and gives the other knight c3.
+d6
+Nc3 The natural square again, with a full grip on d5.`,
       middlegame:
-        'Level material and an open position. Black has weak queenside pawns on b6 and c6, and you have a sound structure. Play against those pawns.',
+        'You have the better centre and firm control of d5. Black is ahead in development for a moment but has no pawn break ready. Complete your development and squeeze.',
       yourPlans: [
-        'Bring the knight to f3 or e4.',
-        'Take the e-file with your rook.',
-        'Trade minor pieces, because the endgame favours your structure.',
+        'Play Qd2 and Be2, then castle.',
+        'Put a knight on d5.',
+        'Expand on the queenside with b4 once you have castled.',
       ],
       theirPlans: [
-        'Use the open a-file and the active d5 knight.',
-        'Develop the c8 bishop to a6 or b7.',
+        'Bring a knight to c5 or e5 to pressure e4 and c4.',
+        'Break with ...f5 to loosen your centre.',
       ],
-      arrows: ['d2f3', 'f1e1'],
+      arrows: ['d1d2', 'f1e2', 'e3d5'],
     },
     {
       id: 'scotch-nxd4',
       name: '4...Nxd4',
       kind: 'sideline',
-      summary: 'The most common club reply. It gives your queen a great square, so take the space and castle long.',
+      summary: 'The most common club reply. It gives your queen a great square, so castle long and strike with e5.',
       moves: `
 Nxd4 Natural but obliging. It brings your queen into the game.
 Qxd4 The queen can't be chased by a knight on c6 any more.
 d6
 Nc3 Supports e4 and prepares to castle long.
 Nf6
-Bf4 Looks at d6 and clears the back rank.
+Bg5 Pressures the f6 knight.
 Be7
-O-O-O Puts the rook on the half-open d-file, facing d6.
+O-O-O Puts the rook on the d-file, facing d6.
 O-O
-f3 Supports e4 and prepares g4.
-Be6
-Kb1 Protects a2 before you attack.
-a6
-g4 Start the pawn storm.`,
+e5 Uses the rook at once. The d6 pawn is under pressure.
+Ne8 A common retreat. Trading on e5 first was better for Black.
+Bxe7 Trade the defender of d6.
+Qxe7
+Nd5 Gains time on the queen.
+Qd8`,
       middlegame:
-        'Opposite-side castling with an extra tempo or two for you. You have more space and a clear attack, while Black has no quick way to open lines at your king.',
+        'You have a big lead in development and Black\'s pieces are back on their starting rank. Open the d-file and use it before Black gets organised.',
       yourPlans: [
-        'Push g5 and h4 to open the kingside.',
-        'Keep an eye on d6. It is often short of defenders.',
-        'Meet ...c5 by moving the queen and using the d5 square.',
+        'Take on d6. If Black recaptures with the c-pawn, d6 is isolated and weak.',
+        'Bring a rook to e1 to control the open file.',
+        'Develop with Bd3 or Bc4 and look at the king.',
       ],
       theirPlans: [
-        'Expand with ...b5 and ...c5 against your king.',
-        'Break in the centre with ...d5.',
+        'Challenge the d5 knight with ...c6 or ...Be6.',
+        'Trade queens to ease the pressure.',
       ],
-      arrows: ['g4g5', 'h2h4', 'c3d5'],
-      moment: {
-        at: '10...a6',
-        san: 'c6',
-        then: ['Bxd6', 'Bxd6', 'Qxd6'],
-        kind: 'punish',
-        why: 'The move ...c6 looks useful but takes away nothing and leaves d6 short of protection. You win a clean pawn.',
-      },
+      arrows: ['e5d6', 'f1c4'],
     },
   ],
 
@@ -472,13 +463,12 @@ d5 The critical move. It opens lines while Black is uncastled.`,
       yourPlans: [
         'Take on e6 to expose the king and the e-file.',
         'Keep the bishop with Bc2 after ...c4.',
-        'Use the e5 push if Black delays castling.',
       ],
       theirPlans: [
         'Push ...c4 and use c5 for a knight.',
         'Close the centre with ...e5.',
       ],
-      arrows: ['d5e6', 'e4e5'],
+      arrows: ['d5e6'],
     },
   ],
 
@@ -505,18 +495,20 @@ Qxb3
 axb3 The a-file opens for your rook.
 Nbd7
 b4 Supports c5 and prepares b5.
-a6
-h3 Gives your bishop h2 and prepares g4.`,
+Nh5 Goes after your bishop.
+Bc7 Avoid the trade by stepping into Black's position.
+Rc8
+Be5 The bishop returns to the centre, and the rook has left the a-file.`,
       middlegame:
-        'Queens are off, but you have lasting pressure. The a-file and the b5 break give you a clear plan, and Black can only wait.',
+        'Queens are off, but you have lasting pressure. The a7 pawn is under attack from your rook, and the b5 break gives you a clear plan.',
       yourPlans: [
-        'Play b5 when the a6 pawn is pinned to the rook on a8.',
-        'Develop with Nf3 and Be2, then double on the a-file.',
-        'Gain space with g4 to trouble the f5 bishop.',
+        'Attack a7 with your rook, and play b5 when it opens more lines.',
+        'Develop with Nf3 and Be2, then castle.',
+        'Gain space with g4, which hits both the f5 bishop and the h5 knight.',
       ],
       theirPlans: [
-        'Break with ...e5 to challenge your centre.',
-        'Trade dark-squared bishops with ...Be7 and ...Nh5.',
+        'Protect the queenside with ...a6.',
+        'Trade on e5 or play ...f6 to chase your bishop.',
       ],
       arrows: ['b4b5', 'g1f3', 'g2g4'],
       moment: {
@@ -595,7 +587,7 @@ Ne5 Takes the outpost and uncovers the g2 bishop.`,
       middlegame:
         'A Closed Catalan with both sides fully set up. Black is solid with a passive b7 bishop. You are slightly more active.',
       yourPlans: [
-        'Develop with Nc3 or Nd2 and then play e4.',
+        'Develop with Nc3 or Nd2 first, and only then play e4.',
         'Trade on d5 when it opens the c-file for you.',
         'Keep the e5 knight supported.',
       ],
@@ -603,7 +595,7 @@ Ne5 Takes the outpost and uncovers the g2 bishop.`,
         'Free the game with ...c5.',
         'Trade the e5 knight.',
       ],
-      arrows: ['b1c3', 'e2e4'],
+      arrows: ['b1c3'],
     },
     {
       id: 'catalan-benoni',
@@ -689,7 +681,7 @@ d4 Open the centre. The queen on d5 faces your g2 bishop.`,
       id: 'english-botvinnik',
       name: 'Botvinnik set-up',
       kind: 'sideline',
-      summary: 'Against a King\'s Indian, build c4-d3-e4 and expand on the queenside.',
+      summary: 'Against a King\'s Indian, build c4-d3-e4, then open the centre when Black plays ...f5.',
       moves: `
 Nf6
 Nc3 Controls d5 and e4.
@@ -702,27 +694,27 @@ e4 The Botvinnik structure. It clamps down on d5.
 d6
 Nge2 Goes here to keep the f-pawn free.
 e5
-O-O Castle before starting on either wing.
+O-O Castle before starting anything.
 Nc6
 d3 Completes the light-square chain.
-Nd4
-h3 Stops ...Bg4 and prepares Be3.
-c5
-Rb1 Prepares b4.
-Rb8
-b4 The thematic break, before Black can stop it.`,
+Nh5 Prepares ...f5.
+Be3 Develops and controls d4.
+f5
+exf5 Opens the long diagonal for your g2 bishop.
+Bxf5
+d4 Strike in the centre while Black's knight is on the edge.`,
       middlegame:
-        'You control d5 and Black controls d4. You are first on the queenside, and you also have f4 in reserve.',
+        'The centre is opening and your pieces are better placed for it. The h5 knight is out of play for now, and the g2 bishop looks at c6 and b7.',
       yourPlans: [
-        'Open the b-file with bxc5.',
-        'Put a knight on d5.',
-        'Play f4 when the queenside is under control.',
+        'Push d5 to drive the c6 knight away.',
+        'Play h3 to prepare g4, which attacks two pieces.',
+        'Put a knight on e4 or d5.',
       ],
       theirPlans: [
-        'Break with ...b5 or ...f5.',
-        'Keep the d4 knight, which holds the position together.',
+        'Trade on d4 and use the f-file.',
+        'Bring the knight back with ...Nf6.',
       ],
-      arrows: ['b4c5', 'c3d5', 'f2f4'],
+      arrows: ['d4d5', 'h2h3', 'c3e4'],
     },
   ],
 }
