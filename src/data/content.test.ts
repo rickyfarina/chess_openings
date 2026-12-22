@@ -11,6 +11,10 @@ describe('opening content', () => {
     expect(new Set(allLines.map((l) => l.id)).size).toBe(allLines.length)
   })
 
+  it('has sidelines for every opening', () => {
+    for (const o of openings) expect(o.lines.length, o.id).toBeGreaterThanOrEqual(5)
+  })
+
   it.each(allLines.map((l) => [l.id, l] as const))('%s is complete', (_id, line) => {
     const played = new Chess()
     line.moves.forEach((move, ply) => {

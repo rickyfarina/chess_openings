@@ -48,6 +48,9 @@ function Screen({ route }: { route: string }) {
       return shuffle(allLines.filter((l) => isDue(progress[l.id], Date.now())))
     }
     if (page === 'mixed' && opening) return shuffle(opening.lines)
+    if (page === 'mixed-main' && opening) {
+      return shuffle(opening.lines.filter((l) => l.kind === 'main'))
+    }
     return line ? [line] : []
   })
 
@@ -56,7 +59,7 @@ function Screen({ route }: { route: string }) {
   if (page === 'drill' && line) {
     return <DrillSession queue={queue} back={`#/opening/${line.openingId}`} />
   }
-  if (page === 'mixed' && opening) {
+  if ((page === 'mixed' || page === 'mixed-main') && opening && queue.length) {
     return <DrillSession queue={queue} back={`#/opening/${opening.id}`} hideNames />
   }
   if (page === 'review' && queue.length) return <DrillSession queue={queue} back="#/" />

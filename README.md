@@ -1,7 +1,7 @@
 # Chess Openings Trainer
 
 Learn chess openings, drill them from memory, and know what to do in the
-middlegame that follows. 18 openings, 54 lines. Works on phone and laptop, and
+middlegame that follows. 18 openings, 102 lines. Works on phone and laptop, and
 offline after the first visit.
 
 What it does and why: [docs/PRD.md](docs/PRD.md).
@@ -31,7 +31,7 @@ Then open the address it prints, usually http://localhost:5173.
 
 | Folder | What's in it |
 | --- | --- |
-| `src/data/openings` | The openings: moves, explanations, plans |
+| `src/data/openings` | The openings: moves, explanations, plans. Files starting `deep-` hold the extra sidelines |
 | `src/lib` | Drill rules, review schedule, saved progress |
 | `src/screens` | Home, opening page, Learn, Drill |
 | `src/components` | Board, scoresheet, middlegame panel |
