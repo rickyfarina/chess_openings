@@ -1,0 +1,148 @@
+# PRD: Chess Openings Trainer
+
+Status: v1 in development · Last updated: 2026-12-22
+
+## 1. Problem
+
+Learning an opening usually fails in one of two ways:
+
+1. **Memorising without understanding.** You know the first eight moves, the
+   opponent plays something else, and you have no idea what you were aiming for.
+2. **Understanding without recall.** You read or watch something good, and two
+   weeks later can't reproduce it at the board.
+
+Existing tools tend to be good at one or the other, and many limit the useful
+parts to paying users. This app puts both in one loop: understand a line, prove
+you can play it from memory, know what to do when it ends, and see it again
+just before you would have forgotten it.
+
+## 2. Who it is for
+
+One player, on the border between intermediate and advanced (~1500-1700), using
+a phone and a laptop. That means:
+
+- Lines run about 10-13 moves, not 5.
+- Common sidelines are included, not only the main line.
+- Explanations cover pawn structures, pawn breaks and move-order points. They do
+  not explain why knights should be developed.
+
+It is a personal tool. No accounts, payments or social features.
+
+## 3. Goals and success measures
+
+| Goal | How we know it works |
+| --- | --- |
+| Recall lines under realistic conditions | A line reaches "solid" (clean recall at 14+ day spacing) |
+| Know the plan when theory ends | Every line ends with plans for both sides, not just a final position |
+| Easy to use in spare minutes | From opening the app to the first drill move in two taps or fewer |
+| Content can be trusted | Every line passes automated legality and engine checks |
+
+## 4. The core loop
+
+1. **Learn.** Step through a line on the board. Each move has a short reason.
+2. **Recall.** The app plays the opponent; you play your side from memory.
+3. **Plan.** When the line ends, you get the middlegame: your plans, their
+   plans, the pawn structure, and arrows on the board for the key ideas.
+4. **Review.** The line is scheduled to come back. Clean recall pushes it
+   further out; mistakes bring it back sooner.
+
+## 5. Requirements for v1
+
+### 5.1 Content
+
+- 12 openings, 6 for each colour, 3 lines each.
+  - **White:** Italian, Ruy Lopez, Scotch, Queen's Gambit, London, English.
+  - **Black:** Najdorf Sicilian, Caro-Kann, French, King's Indian,
+    Nimzo-Indian, Grünfeld.
+- Each opening has an overview, its strategic ideas, and its typical structure.
+- Each line has a reason for every move by your side and for the important
+  opponent moves, a middlegame section, and where useful one critical moment: a
+  mistake to avoid, a mistake to punish, or a tactic worth knowing.
+
+### 5.2 Drill behaviour
+
+- Move by dragging or by tapping the piece and then the square.
+- **Wrong move:** it is taken back and you are told it isn't the move. A second
+  miss at the same point shows the answer and its reason. You must then play the
+  correct move to continue.
+- **Known mistake:** if the wrong move is one the content warns about, the app
+  says specifically why it fails.
+- **Right move, different line:** if the move belongs to another line of the same
+  opening, the app says so and does not count it as an error.
+- **Hint:** highlights the piece to move. Counts as a slip.
+- **Mixed drill:** picks lines at random and hides the line's name, so you have to
+  respond to what is on the board, as in a real game.
+
+### 5.3 Review schedule
+
+Lines move through fixed intervals: **1, 3, 7, 14, 30, 60 days**.
+
+| Result | Effect |
+| --- | --- |
+| Clean (no mistakes or hints), line was due | Next interval up |
+| Clean, but line was not yet due | No change; extra practice doesn't inflate the schedule |
+| One slip | Drop one level, back tomorrow |
+| Two or more slips | Back to the start, due again immediately |
+
+Fixed intervals are deliberately simpler than an adaptive algorithm. They are
+predictable, and with ~36 lines the extra precision would not be noticeable.
+
+### 5.4 Progress
+
+- Home screen shows what is due today and progress for each opening.
+- Progress is stored in the browser on that device. It can be exported to a file
+  and imported on another device.
+
+### 5.5 Platform and quality
+
+- Website that works on phone and laptop, installable to the iPhone home screen.
+- Works offline after the first load.
+- Light and dark mode; keyboard navigation in Learn; reduced-motion respected.
+- No running costs: no server and no paid services.
+
+## 6. Out of scope for v1
+
+- Automatic syncing between devices (needs a server and login)
+- Playing against an engine from the final position
+- Importing your own games or custom lines
+- Accounts, sharing, leaderboards
+
+## 7. Content accuracy
+
+Wrong theory is worse than no theory, so content is checked in two ways:
+
+1. **On every change (automated tests):** every move is legal, every move by your
+   side has an explanation, arrows start on the right pieces, and lines within an
+   opening are distinct.
+2. **When content is added (engine check):** Stockfish evaluates every position.
+   Moves that lose significant ground are flagged, as are "mistakes" that are not
+   really mistakes. Opening names are compared with Lichess's public database.
+
+The engine confirms that moves are sound. It cannot confirm that the written
+plans are the best way to explain a position, so those remain editorial.
+
+## 8. Technical approach
+
+| Choice | Reason |
+| --- | --- |
+| React + TypeScript + Vite | Widely used, well documented, free |
+| `chess.js` | Handles the rules of chess |
+| `react-chessboard` | Board with touch support |
+| Browser storage | No server, no cost |
+| Openings as plain data files | New lines can be added without touching app code |
+
+## 9. Roadmap
+
+- **v1:** everything in section 5.
+- **v1.1:** more lines for the openings you actually use; more openings (Catalan,
+  Slav, Queen's Gambit Declined and 1...e5 for Black, Pirc, Scandinavian).
+- **v2 candidates:** play on against an engine from the end of a line; import games
+  from Lichess or Chess.com and show where you left your preparation; sync.
+
+## 10. Risks
+
+| Risk | Response |
+| --- | --- |
+| Progress lost if browser data is cleared (iPhones can do this for sites that go unused) | Export to file; installing to the home screen reduces the risk |
+| Several good moves exist but the drill expects one | Sibling lines are recognised; other sound moves are described as "not the line", not as bad |
+| Content takes longer than code | Simple data format and automated checks keep each new line cheap |
