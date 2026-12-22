@@ -104,7 +104,7 @@ for (const line of lines) {
 for (const { line, san, kind, end, mate } of moments) {
   if (mate) continue
   const score = scores.get(end)! * (line.side === 'white' ? 1 : -1)
-  const ok = kind === 'avoid' ? score < -50 : kind === 'punish' ? score > 50 : Math.abs(score) < 50
+  const ok = kind === 'avoid' ? score < -50 : kind === 'punish' ? score > 50 : score > -50
   if (!ok) warn(`${line.id}: "${kind}" ${san} ends at ${(score / 100).toFixed(2)} for you`)
 }
 

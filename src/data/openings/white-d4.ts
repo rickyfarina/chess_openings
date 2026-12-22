@@ -469,3 +469,152 @@ d4 Builds a strong central block and frees the c1 bishop.`,
     },
   ],
 }
+
+export const catalan: OpeningSource = {
+  id: 'catalan',
+  name: 'Catalan Opening',
+  side: 'white',
+  eco: 'E00-E09',
+  tagline: "A Queen's Gambit with the bishop on the long diagonal.",
+  overview:
+    'You combine c4 with a bishop on g2. That bishop presses on d5, and on b7 behind it, for the whole game. Black is solid but often struggles to develop the queenside, which is where your small, lasting edge comes from.',
+  ideas: [
+    'The g2 bishop is the reason for the opening. Open its diagonal when you can.',
+    'If Black takes on c4, you usually regain the pawn with Qc2 or Qa4.',
+    'If Black keeps the centre closed, prepare e4.',
+  ],
+  structure:
+    'Black either holds d5 with ...c6 and gets a cramped, solid position, or takes on c4 and gives you a central majority. In the second case Black must achieve ...c5, or the c-pawn stays weak on an open file.',
+  stem: `
+d4 Claims the centre.
+Nf6
+c4 Takes queenside space and controls d5.
+e6
+g3 Prepares the bishop's long diagonal.
+d5 Black occupies the centre, right in the bishop's path.
+Bg2 Adds pressure on d5 and, behind it, b7.`,
+  lines: [
+    {
+      id: 'catalan-open',
+      name: 'Open, 7.Qc2',
+      kind: 'main',
+      summary: 'Black takes on c4 after castling. You regain the pawn, then fight to stop ...c5.',
+      moves: `
+Be7
+Nf3 Develops and controls e5.
+O-O
+O-O Finish castling. The c4 pawn can be recovered later.
+dxc4 Gives up the centre to gain time for the queenside.
+Qc2 Attacks c4 without weakening anything.
+a6 Prepares ...b5.
+Qxc4 Pawn regained.
+b5
+Qc2 Keeps an eye on c5 and c7, where Black's weakness will be.
+Bb7 Opposes your bishop.
+Bd2 Prepares Ba5, which would tie Black to c7.
+Be4 Gains time on the queen.
+Qc1 The best square. The queen stays on the c-file.
+Bb7
+Rd1 Supports d4 and takes the sting out of ...c5.`,
+      middlegame:
+        'You have the better centre and Black has one main task: to get ...c5 in. If that pawn stays on c7, it becomes a target on the open c-file. If it gets to c5, the game is close to equal.',
+      yourPlans: [
+        'Put pressure on c5 and c7 with your queen and the bishop on f4 or a5.',
+        'Develop with Nc3 and take more central space with e4.',
+        'Use a4 to challenge the b5 pawn.',
+      ],
+      theirPlans: [
+        'Free the game with ...c5, often prepared by ...Nbd7.',
+        'Repeat ...Be4 to bother your queen and control the light squares.',
+      ],
+      arrows: ['d2f4', 'b1c3', 'a2a4'],
+      moment: {
+        at: '7...a6',
+        san: 'b5',
+        then: ['a4', 'c6', 'axb5', 'cxb5', 'Ng5'],
+        kind: 'punish',
+        why: 'Holding the pawn straight away fails. Ng5 uncovers your bishop against the a8 rook and adds pressure on h7. Black can\'t deal with everything.',
+      },
+    },
+    {
+      id: 'catalan-closed',
+      name: 'Closed Catalan',
+      kind: 'main',
+      summary: 'Black keeps a solid wall on d5. You prepare e4 and gain space.',
+      moves: `
+Be7
+Nf3 Develops and watches e5.
+O-O
+O-O Castle before you open the centre.
+Nbd7 Keeps the tension and supports ...c5.
+Qc2 Protects c4 and supports e4.
+c6 Very solid, but it blocks in the c8 bishop.
+Nbd2 Protects c4 and prepares e4. Here c3 would leave c4 loose.
+b6
+e4 The thematic break.
+Bb7
+e5 Gains space and pushes the knight back.
+Ne8
+cxd5 Fixes the centre before Black can take on c4.
+cxd5
+Re1 Supports e5 and clears f1 for the knight.
+Rc8
+Qa4 Leaves the c-file with an attack on a7.`,
+      middlegame:
+        'You have a French-type centre with extra space on the kingside, and your king is safe. Black\'s pieces are passive for now, but the c-file gives counterplay.',
+      yourPlans: [
+        'Bring the d2 knight through f1 to e3 or g4.',
+        'Advance the h-pawn to soften the kingside.',
+        'Challenge the c-file with your bishop on d2 and a rook on c1.',
+      ],
+      theirPlans: [
+        'Use the open c-file to invade on c2.',
+        'Hit your centre with ...f6.',
+      ],
+      arrows: ['d2f1', 'h2h4'],
+    },
+    {
+      id: 'catalan-early-capture',
+      name: 'Early 4...dxc4 and 5...c5',
+      kind: 'sideline',
+      summary: 'Black takes early and hits the centre at once. Lines open quickly, which suits your bishop.',
+      moves: `
+dxc4 Takes before castling.
+Nf3 Develops first. The pawn won't run away.
+c5 Attacks d4 while you are still regaining the pawn.
+O-O King safety before the centre opens.
+Nc6
+Qa4 Pins the c6 knight and attacks c4.
+Bd7 Threatens a discovered attack on your queen.
+Qxc4 Regains the pawn and steps away.
+cxd4
+Nxd4 Opens your bishop's diagonal onto c6.
+Rc8
+Nc3 Develops. The queen is safe for the moment.
+Nxd4
+Qxd4 Centralised, and it leaves the c-file.
+Bc5 Gains time on the queen.
+Qh4 An active square that also eyes the kingside.
+Bc6 Offers to trade your best piece.`,
+      middlegame:
+        'An open position with level material. You are slightly ahead in development because Black has not castled. The advantage is temporary, so use it quickly.',
+      yourPlans: [
+        'Put a rook on d1 immediately to make castling uncomfortable.',
+        'Pin the f6 knight with Bg5.',
+        'If bishops are traded on g2, use the c- and d-files while Black finishes development.',
+      ],
+      theirPlans: [
+        'Trade the g2 bishop, then castle.',
+        'Play ...Qb6 to attack b2 and f2.',
+      ],
+      arrows: ['f1d1', 'c1g5'],
+      moment: {
+        at: '5...c5',
+        san: 'b5',
+        then: ['a4', 'c6', 'axb5', 'cxb5', 'Ne5'],
+        kind: 'punish',
+        why: 'Protecting the pawn opens the long diagonal. Ne5 uncovers your bishop against the a8 rook, and you get far more than a pawn\'s worth of pressure.',
+      },
+    },
+  ],
+}

@@ -36,8 +36,9 @@ export function Home() {
         )}
       </section>
 
-      <OpeningList title="Playing White" side="white" />
-      <OpeningList title="Playing Black" side="black" />
+      <OpeningList title="Playing White" list={openings.filter((o) => o.side === 'white')} />
+      <OpeningList title="Playing Black against 1.e4" list={blackAgainst('e4')} />
+      <OpeningList title="Playing Black against 1.d4" list={blackAgainst('d4')} />
 
       <ul className="legend" aria-label="What the squares mean">
         <li><i className="pip new" /> New</li>
@@ -51,19 +52,22 @@ export function Home() {
   )
 }
 
-function OpeningList({ title, side }: { title: string; side: Opening['side'] }) {
+const blackAgainst = (firstMove: string) =>
+  openings.filter((o) => o.side === 'black' && o.lines[0].moves[0].san === firstMove)
+
+function OpeningList({ title, list }: { title: string; list: Opening[] }) {
   const progress = useProgress()
   return (
     <section>
       <h2>{title}</h2>
       <ul className="openings">
-        {openings.filter((o) => o.side === side).map((opening) => {
+        {list.map((opening) => {
           const statuses = opening.lines.map((l) => statusOf(progress[l.id]))
           const begun = statuses.filter((s) => s !== 'new').length
           return (
             <li key={opening.id}>
               <a href={`#/opening/${opening.id}`}>
-                <MiniBoard fen={previewFen(opening)} side={side} />
+                <MiniBoard fen={previewFen(opening)} side={opening.side} />
                 <div>
                   <h3>{opening.name}</h3>
                   <p>{opening.tagline}</p>

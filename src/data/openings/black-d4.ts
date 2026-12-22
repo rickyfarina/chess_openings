@@ -431,3 +431,295 @@ Bf5 Your last minor piece comes out and controls e4.`,
     },
   ],
 }
+
+export const slav: OpeningSource = {
+  id: 'slav',
+  name: 'Slav Defence',
+  side: 'black',
+  eco: 'D10-D19',
+  tagline: 'Hold d5 with a pawn and keep your bishop free.',
+  overview:
+    'You defend d5 with the c-pawn, so the c8 bishop is not shut in as it is in the Queen\'s Gambit Declined. You get a very solid structure, and taking on c4 at the right moment forces White to spend time.',
+  ideas: [
+    'Develop the light-squared bishop to f5 or g4 before playing ...e6.',
+    'Take on c4 once White\'s Nc3 lets you follow with ...b5.',
+    'Your freeing breaks are ...c5 and ...e5. Prepare one of them early in the middlegame.',
+  ],
+  structure:
+    'After ...dxc4, you have pawns on c6 and e6 against White\'s d4 and e4. White has more space and you have no weaknesses. The b4 square is often yours, because White had to play a4.',
+  stem: `
+d4
+d5 Takes a share of the centre.
+c4
+c6 Supports d5 and leaves the bishop's diagonal open.`,
+  lines: [
+    {
+      id: 'slav-czech',
+      name: 'Main line, 4...dxc4',
+      kind: 'main',
+      summary: 'You take on c4, make White spend a move on a4, and develop the bishop to f5.',
+      moves: `
+Nf3
+Nf6 Defends d5 again and develops.
+Nc3
+dxc4 The right moment. White can't regain the pawn without a concession.
+a4 Prevents ...b5 but weakens b4.
+Bf5 Controls e4 and gets outside the pawn chain.
+e3
+e6 Opens the way for the other bishop.
+Bxc4
+Bb4 Uses the outpost and pins the knight, which slows e4.
+O-O
+Nbd7 Supports both ...e5 and ...c5.
+Qe2
+Bg6 Steps away before e4 comes with an attack.
+e4
+O-O Castle and let White have the centre for now.
+Bd3
+Bh5 Pins the f3 knight, a key defender of d4.`,
+      middlegame:
+        'White has the centre and you have healthy pressure against it. The pin on f3 and the bishop on b4 make e5 and d4 hard to support. Strike before White gets everything coordinated.',
+      yourPlans: [
+        'Break with ...e5 to challenge the centre at once.',
+        'Use ...c5 instead if White pushes e5 first.',
+        'Trade on f3 if it helps you win control of d4.',
+      ],
+      theirPlans: [
+        'Push e5 to gain kingside space.',
+        'Break the pin with h3 or Qe3.',
+      ],
+      arrows: ['e6e5', 'c6c5'],
+      moment: {
+        at: '5.a4',
+        san: 'e3',
+        then: ['b5', 'a4', 'b4'],
+        kind: 'know',
+        why: 'If White lets you play ...b5, take the space. When a4 comes, push past with ...b4. White will get the c4 pawn back, but you gain time on the knight and stand well.',
+      },
+    },
+    {
+      id: 'slav-exchange',
+      name: 'Exchange Variation',
+      kind: 'main',
+      summary: 'White makes the position symmetrical. Develop naturally and you equalise.',
+      moves: `
+cxd5
+cxd5 Recapture with the pawn and keep the centre.
+Nc3
+Nf6 Protects d5.
+Nf3
+Nc6 The natural square now that the c-pawn has gone.
+Bf4
+Bf5 You match White's development, bishop outside the chain.
+e3
+e6 Solidifies d5 and prepares to develop the last bishop.
+Bd3
+Bxd3 Trade. It removes White's attacking bishop.
+Qxd3
+Bd6 Offers to trade the other pair too.
+Bxd6
+Qxd6 The queen is well placed and your development is complete.
+O-O
+O-O`,
+      middlegame:
+        'A level, symmetrical position with one open file. It is hard for either side to lose quickly. If you want to win, play on the c-file and use the squares c4 and b4.',
+      yourPlans: [
+        'Take the c-file with ...Rfc8.',
+        'Bring a knight to c4 through a5.',
+        'Gain queenside space with ...a6 and ...b5 when it doesn\'t give up c5.',
+      ],
+      theirPlans: [
+        'Contest the c-file with a rook on c1.',
+        'Plant a knight on e5 and support it with f4.',
+      ],
+      arrows: ['f8c8', 'c6a5'],
+    },
+    {
+      id: 'slav-quiet',
+      name: 'Slow Slav, 4.e3',
+      kind: 'main',
+      summary: 'White avoids ...dxc4 lines and hunts your bishop. You get the h-file in return.',
+      moves: `
+Nf3
+Nf6 Develops and defends d5.
+e3 Protects c4 and shuts in the c1 bishop.
+Bf5 Take the chance to develop it actively.
+Nc3
+e6 Supports d5.
+Nh4 Goes after your good bishop.
+Bg6 Let White take it here. The recapture helps you.
+Nxg6
+hxg6 Opens the h-file for your rook.
+Bd3
+Nbd7 Supports the ...e5 break.
+O-O
+Bd6 Aims at h2, together with the rook on h8.
+h3
+dxc4 Take once the bishop has already moved, so White loses time.
+Bxc4
+Nb6 Gains a move by hitting the bishop.
+Bb3
+e5 The freeing break, played at full strength.`,
+      middlegame:
+        'White has the bishop pair and you have active play. Your rook on h8 and bishop on d6 point at the king, and ...e5 has opened the centre before White\'s bishops are in play.',
+      yourPlans: [
+        'Play ...Qe7 to support e5, which lets you castle queenside.',
+        'Trade on d4 to leave White with an isolated pawn when it suits you.',
+        'Keep the h8 rook where it is until the attack is clearly not working.',
+      ],
+      theirPlans: [
+        'Open the position further for the two bishops.',
+        'Trade on e5 and develop quickly with e4 and Be3.',
+      ],
+      arrows: ['d8e7', 'e5d4'],
+    },
+  ],
+}
+
+export const queensGambitDeclined: OpeningSource = {
+  id: 'queens-gambit-declined',
+  name: "Queen's Gambit Declined",
+  side: 'black',
+  eco: 'D30-D69',
+  tagline: 'The classical answer to 1.d4: solid, sound, no weaknesses.',
+  overview:
+    'You support d5 with the e-pawn, develop simply and castle early. The price is a passive c8 bishop, and much of your play is about solving that problem. In return your position has almost no weaknesses.',
+  ideas: [
+    'Free the c8 bishop with ...b6, or by a timely exchange on d5.',
+    '...c5 is the main freeing break. Prepare it, then play it.',
+    'Trading a pair or two of minor pieces eases your slight lack of space.',
+  ],
+  structure:
+    'If White trades on d5, you reach the Carlsbad structure: your c6 and d5 against d4 and e3. White plays for b4-b5 on the queenside, and you use the e4 square and the kingside.',
+  stem: `
+d4
+d5 Takes a share of the centre.
+c4
+e6 Supports d5 and opens the way for the king's bishop.
+Nc3
+Nf6 Develops and covers d5 again.`,
+  lines: [
+    {
+      id: 'qgd-tartakower',
+      name: 'Tartakower Variation',
+      kind: 'main',
+      summary: 'You solve the bad bishop with ...b6 and trade pieces when White takes on d5.',
+      moves: `
+Bg5 Pins the f6 knight.
+Be7 Breaks the pin.
+e3
+O-O Castle early. Your king is very safe here.
+Nf3
+h6 Asks the question while the bishop still has to choose.
+Bh4
+b6 Prepares a good diagonal for the c8 bishop.
+cxd5 Tries to fix the diagonal shut.
+Nxd5 Recapture with the knight, so pieces come off.
+Bxe7
+Qxe7 Develops the queen and connects towards c5.
+Nxd5
+exd5 The e-file opens and your bishop is free.
+Rc1 Takes aim at c7.
+Be6 Protects d5 and prepares ...c5.
+Qa4
+c5 Gains space and solves the backward c-pawn.
+Qa3 Pins the c5 pawn against your queen.
+Rc8 Defends c5 and joins the c-file.`,
+      middlegame:
+        'You may end up with "hanging pawns" on c5 and d5. They control important squares and give your pieces room, but they need support. With several pieces traded, you are fully equal.',
+      yourPlans: [
+        'Develop the knight to d7 and then f6 to support d5.',
+        'Unpin with ...Qf8 or ...Kf8 if c5 comes under pressure.',
+        'Use ...a5 and ...c4 to turn the pawns into a queenside majority.',
+      ],
+      theirPlans: [
+        'Pile up on c5 with dxc5 and a rook on c1.',
+        'Blockade the pawns by putting a piece on d4.',
+      ],
+      arrows: ['b8d7', 'a7a5'],
+    },
+    {
+      id: 'qgd-exchange',
+      name: 'Exchange Variation',
+      kind: 'main',
+      summary: 'The Carlsbad structure. White attacks on the queenside and you use e4 and the kingside.',
+      moves: `
+cxd5
+exd5 The c8 bishop is free again.
+Bg5
+Nbd7 Develops and sets a famous trap.
+e3
+c6 Protects d5 firmly.
+Bd3
+Be7 Breaks the pin and prepares castling.
+Qc2
+O-O Castle. There is no way for White to stop this set-up.
+Nf3
+Re8 Takes the open file and supports ...Ne4.
+O-O
+Nf8 Covers h7 and heads for g6 or e6.
+Rab1 Prepares b4-b5, the minority attack.
+a5 Slows it down and makes White prepare more.
+a3
+Ng6 Starts moving pieces to the kingside.`,
+      middlegame:
+        'White wants to play b4 and b5 to leave you with a weak c6 pawn. It is slow, so don\'t just defend. Your pieces on the kingside and the e4 square give you equal chances.',
+      yourPlans: [
+        'Occupy e4 with a knight, which also trades bishops.',
+        'Bring the c8 bishop to g4, or trade it for the d3 bishop.',
+        'After b4 and axb4, use the open a-file.',
+      ],
+      theirPlans: [
+        'Carry out the minority attack with b4 and b5.',
+        'Trade minor pieces so that c6 is harder for you to defend.',
+      ],
+      arrows: ['f6e4', 'c8g4'],
+      moment: {
+        at: '6.e3',
+        san: 'Nxd5',
+        then: ['Nxd5', 'Bxd8', 'Bb4+', 'Qd2', 'Kxd8'],
+        kind: 'punish',
+        why: 'The Elephant Trap. White thinks your knight is pinned and takes the pawn. Recapture anyway: the check on b4 wins the queen back and you are a piece up.',
+      },
+    },
+    {
+      id: 'qgd-bf4',
+      name: '5.Bf4 System',
+      kind: 'main',
+      summary: 'The popular modern choice. You hit back with ...c5 and gain time in the centre.',
+      moves: `
+Nf3
+Be7 Develops and prepares castling.
+Bf4 A more active square than g5 in some ways, since it can't be traded so easily.
+O-O King safety before opening the centre.
+e3
+c5 Challenge the centre at once. The f4 bishop doesn't stop this break.
+dxc5
+Bxc5 Recaptures with development.
+Qc2
+Nc6 Develops with an eye on b4.
+a3 Takes b4 away.
+Qa5 Pins the c3 knight and gets off the d-file.
+Rd1 Adds pressure on d5.
+Be7 Moves in advance, so the c-file and c5 don't become problems.
+Nd2 Plans to chase the queen from b3.
+e5 Hits the bishop and takes the centre.
+Bg5
+d4 Gains more space by attacking the knight.
+Nb3
+Qd8 Returns home and supports the d4 pawn.`,
+      middlegame:
+        'The centre is tense and both sides have active pieces. Your d4 and e5 pawns look strong, but they are under real pressure. Calculate each exchange on d4 carefully.',
+      yourPlans: [
+        'Play ...a5 to push the b3 knight away with ...a4.',
+        'Develop the c8 bishop to e6 or g4 with tempo.',
+        'Keep the pawns on d4 and e5 together while they restrict White.',
+      ],
+      theirPlans: [
+        'Undermine d4 with exchanges and Be2 followed by castling.',
+        'Take on f6 to win control of d5 and e4.',
+      ],
+      arrows: ['a7a5', 'c8e6'],
+    },
+  ],
+}

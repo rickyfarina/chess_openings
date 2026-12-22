@@ -1,15 +1,16 @@
 import { Chess } from 'chess.js'
 import type { Line, Move, Opening, OpeningSource } from './types'
 import { italian, ruyLopez, scotch } from './openings/white-e4'
-import { english, london, queensGambit } from './openings/white-d4'
-import { caroKann, french, najdorf } from './openings/black-e4'
-import { grunfeld, kingsIndian, nimzoIndian } from './openings/black-d4'
+import { catalan, english, london, queensGambit } from './openings/white-d4'
+import { caroKann, french, najdorf, openGames, pirc, scandinavian } from './openings/black-e4'
+import { grunfeld, kingsIndian, nimzoIndian, queensGambitDeclined, slav } from './openings/black-d4'
 
 export * from './types'
 
 const sources: OpeningSource[] = [
-  italian, ruyLopez, scotch, queensGambit, london, english,
-  najdorf, caroKann, french, kingsIndian, nimzoIndian, grunfeld,
+  italian, ruyLopez, scotch, queensGambit, london, catalan, english,
+  openGames, najdorf, caroKann, french, scandinavian, pirc,
+  queensGambitDeclined, slav, nimzoIndian, kingsIndian, grunfeld,
 ]
 
 /** "Bc4 Aims at f7." -> { san: "Bc4", note: "Aims at f7." } */

@@ -452,3 +452,451 @@ O-O`,
     },
   ],
 }
+
+export const openGames: OpeningSource = {
+  id: 'open-games',
+  name: 'Classical 1...e5',
+  side: 'black',
+  eco: 'C44-C99',
+  tagline: 'Meet 1.e4 head on with equal space and quick development.',
+  overview:
+    'You take your own share of the centre and develop naturally. White chooses the opening, so you need an answer to each of the main tries: the Ruy Lopez, the Italian and the Scotch. In return you get sound positions and learn classical chess.',
+  ideas: [
+    'Hold e5. As long as that pawn stands, White has no easy central advantage.',
+    '...d5 is the freeing break. When you can play it safely, you are usually equal.',
+    'Develop and castle early, because the centre can open at any time.',
+  ],
+  structure:
+    'Most lines have pawns on e5 and d6 against e4 and d3 or d4. The side that gets its d-pawn break in under good conditions takes over the initiative.',
+  stem: `
+e4
+e5 Claims an equal share of the centre.
+Nf3
+Nc6 Protects e5 and develops.`,
+  lines: [
+    {
+      id: 'e5-ruy-breyer',
+      name: 'Ruy Lopez, Breyer',
+      kind: 'main',
+      summary: 'You move the knight back to b8 in order to reach a better square. Extremely solid.',
+      moves: `
+Bb5
+a6 Makes the bishop choose.
+Ba4
+Nf6 Counterattacks e4.
+O-O
+Be7 Solid. It closes the e-file before White can use it.
+Re1 Now e5 is really threatened.
+b5 Remove the pressure on c6.
+Bb3
+d6 Protects e5 and opens the c8 bishop.
+c3
+O-O King safe, and ready for White's d4.
+h3
+Nb8 The Breyer. The knight heads for d7, where it supports e5 without blocking the c-pawn.
+d4
+Nbd7 Rerouted, and it supports both e5 and f6.
+Nbd2
+Bb7 Attacks e4. The knight on c6 would have blocked this.
+Bc2
+Re8 Adds more pressure on e4.
+Nf1
+Bf8 Opens the e-file for the rook and prepares ...g6 and ...Bg7.`,
+      middlegame:
+        'All your pieces support the centre, and e4 is under steady pressure. White has more space and will bring the f1 knight to g3. Nothing is urgent, so improve your pieces first.',
+      yourPlans: [
+        'Rebuild the kingside with ...g6 and ...Bg7.',
+        'Challenge the centre with ...c5, or with ...d5 if e4 is weak.',
+        'Bring the d7 knight to c5 after an exchange on d4.',
+      ],
+      theirPlans: [
+        'Bring a knight to g3 and aim at f5.',
+        'Close the centre with d5 and gain queenside space with a4.',
+      ],
+      arrows: ['g7g6', 'c7c5'],
+      moment: {
+        at: '4.Ba4',
+        san: 'Bxc6',
+        then: ['dxc6', 'Nxe5', 'Qd4', 'Nf3', 'Qxe4+', 'Qe2', 'Qxe2+', 'Kxe2'],
+        kind: 'know',
+        why: 'White seems to win the e5 pawn after trading on c6. You get it straight back with ...Qd4, which forks the knight and the e4 pawn. You are left with the bishop pair and a comfortable game.',
+      },
+    },
+    {
+      id: 'e5-italian',
+      name: 'Italian Game, ...Bc5',
+      kind: 'main',
+      summary: 'The quiet Italian. You mirror White\'s development and trade off the strong bishop.',
+      moves: `
+Bc4
+Bc5 Active development that looks at f2.
+c3
+Nf6 Attacks e4 before White can play d4 comfortably.
+d3
+d6 Supports e5 and opens the c8 bishop.
+O-O
+a5 Gains queenside space, prevents b4 and gives your bishop a7.
+Re1
+O-O Now that White has committed, castle.
+h3
+h6 Stops Bg5, which would be an annoying pin.
+Nbd2
+Be6 Offers to trade White's best piece.
+Bxe6
+fxe6 Doubled pawns, but they control d5 and f5, and the f-file is yours.
+Nf1
+Qe8 Heads for g6, where the queen points at the king.`,
+      middlegame:
+        'Your doubled e-pawns are a strength here. They keep White\'s knights out of d5 and f5, and the open f-file gives you play against f3 and f2. You are fully equal.',
+      yourPlans: [
+        'Put the queen on g6 and the knight on h5, looking at f4.',
+        'Double rooks on the f-file.',
+        'Keep the c5 bishop, which pins down f2.',
+      ],
+      theirPlans: [
+        'Bring the knight to g3 and challenge your bishop with Be3.',
+        'Prepare d4 to open the centre.',
+      ],
+      arrows: ['e8g6', 'f6h5'],
+    },
+    {
+      id: 'e5-scotch',
+      name: 'Scotch, Four Knights',
+      kind: 'main',
+      summary: 'White opens the centre early. The pin on c3 and a quick ...d5 give you easy equality.',
+      moves: `
+d4
+exd4 Take. There is no good way to hold the tension.
+Nxd4
+Nf6 Attacks e4 immediately.
+Nc3
+Bb4 Pins the defender and renews the threat to e4.
+Nxc6 Needed, because e4 was about to fall.
+bxc6 Recapture towards the centre, supporting ...d5.
+Bd3
+d5 Frees your whole position at once.
+exd5
+cxd5 A healthy central pawn.
+O-O
+O-O King safe before anything opens on the e-file.
+Bg5
+c6 Protects d5, so the pinned knight isn't overloaded.
+Qf3
+Be7 Breaks the pin and covers the kingside.`,
+      middlegame:
+        'You have a sound pawn centre on c6 and d5 and a half-open b-file. White has slightly quicker piece play against your king. Finish your development and the position is balanced.',
+      yourPlans: [
+        'Put a rook on b8 to pressure b2.',
+        'Challenge the g5 bishop with ...h6 when it helps you.',
+        'Develop with ...Be6 or ...Bg4, and later push ...c5.',
+      ],
+      theirPlans: [
+        'Build pressure on f6 and h7 with the queen and bishops.',
+        'Bring rooks to e1 and d1 and use the knight on e2 or a4.',
+      ],
+      arrows: ['a8b8', 'h7h6'],
+      moment: {
+        at: '7.Bd3',
+        san: 'e5',
+        then: ['Qe7', 'Qe2', 'Nd5'],
+        kind: 'punish',
+        why: 'The push looks strong but comes too early. ...Qe7 pins the e-pawn, and then the knight reaches d5 and adds a second attacker to c3.',
+      },
+    },
+  ],
+}
+
+export const pirc: OpeningSource = {
+  id: 'pirc',
+  name: 'Pirc Defence',
+  side: 'black',
+  eco: 'B07-B09',
+  tagline: "A King's Indian approach against 1.e4.",
+  overview:
+    'You let White build a centre and develop behind it, then attack it with pieces and pawn breaks. It is less common than other defences, so opponents often know less. It is also riskier, because White gets real space and attacking chances.',
+  ideas: [
+    'Hit the centre with ...e5 or ...c5. If you wait too long, you get squeezed.',
+    'The g7 bishop and pressure on d4 and e4 are your main assets.',
+    'Match your plan to White\'s set-up: against each system a different break is best.',
+  ],
+  structure:
+    'White has pawns on e4 and d4, sometimes f4, against your d6 and g6. After ...e5 and d5 you get a King\'s Indian structure. After ...c5 and dxc5 you get a Sicilian Dragon structure.',
+  stem: `
+e4
+d6 Controls e5 and prepares to attack e4.
+d4
+Nf6 Forces White to defend e4.
+Nc3
+g6 Prepares the long diagonal.`,
+  lines: [
+    {
+      id: 'pirc-austrian',
+      name: 'Austrian Attack, 4.f4',
+      kind: 'main',
+      summary: 'White\'s most aggressive set-up. You hit the centre with ...c5 before it rolls forward.',
+      moves: `
+f4 Threatens to run you over with e5.
+Bg7 Develops and watches e5 and d4.
+Nf3
+c5 Strike right away. Slow moves are dangerous here.
+dxc5
+Qa5 The point. It pins the c3 knight, so e4 is suddenly weak.
+Bd3 Protects e4.
+Qxc5 Regains the pawn and stops White from castling at once.
+Qe2
+O-O Castle now that the centre is less dangerous.
+Be3
+Qa5 Retreats to a useful square and keeps an eye on c3.
+O-O
+Bg4 Pins the f3 knight, a defender of d4 and e5.
+Rad1
+Nc6 Completes development with pressure on d4.`,
+      middlegame:
+        'You have reached a good version of a Sicilian Dragon. White has attacking chances with f5, and you have the half-open c-file and dark-square control.',
+      yourPlans: [
+        'Trade on f3 and use the d4 and e5 squares.',
+        'Play ...Nd7 to open the bishop and attack c3.',
+        'Put a rook on c8 and press down the file.',
+      ],
+      theirPlans: [
+        'Push f5 and bring the queen to the kingside.',
+        'Play h3 to make your g4 bishop decide.',
+      ],
+      arrows: ['g4f3', 'f6d7'],
+      moment: {
+        at: '7.Bd3',
+        san: 'cxd6',
+        then: ['Nxe4', 'dxe7', 'Nxc3'],
+        kind: 'know',
+        why: 'White grabs pawns while the king is still in the centre. ...Nxe4 is the answer: the c3 knight can\'t recapture because it is pinned to the king. The complications are fine for you.',
+      },
+    },
+    {
+      id: 'pirc-classical',
+      name: 'Classical, 4.Nf3',
+      kind: 'main',
+      summary: 'White develops calmly. You pressure d4 with the pin and then play ...e5.',
+      moves: `
+Nf3
+Bg7 Develops onto the long diagonal.
+Be2
+O-O Castle. White has no quick attack here.
+O-O
+Bg4 Pins a defender of d4.
+Be3
+Nc6 Increases the pressure on d4.
+Qd2
+e5 Forces White to decide in the centre.
+d5
+Ne7 The knight goes to the kingside, as in the King's Indian.
+Rad1
+Bd7 Keep this bishop. It supports play on both wings.
+Ne1
+b5 Gains space and threatens ...b4 to undermine e4.`,
+      middlegame:
+        'The centre is closed, so play moves to the wings. You can choose between ...b4 on the queenside and preparing ...f5 on the kingside. White has more space and slightly better control.',
+      yourPlans: [
+        'Push ...b4 to drive the c3 knight from the defence of e4.',
+        'Move the f6 knight and break with ...f5.',
+        'Support the queenside with ...a5 or ...a6 when needed.',
+      ],
+      theirPlans: [
+        'Support e4 with f3 and then attack your b-pawn.',
+        'Bring the knight to d3 and prepare f4 or c4.',
+      ],
+      arrows: ['b5b4', 'f6h5'],
+      moment: {
+        at: '9.d5',
+        san: 'dxe5',
+        then: ['dxe5', 'Rad1', 'Qc8'],
+        kind: 'know',
+        why: 'White opens the d-file and gains time on your queen. Calmly step to c8. The structure is symmetrical, there are no targets, and you have equalised.',
+      },
+    },
+    {
+      id: 'pirc-150',
+      name: '150 Attack, 4.Be3',
+      kind: 'main',
+      summary: 'White plans Qd2, Bh6 and a direct attack. Delay castling and start on the queenside.',
+      moves: `
+Be3 Prepares Qd2 and Bh6.
+c6 Hold back the bishop, so Bh6 gains nothing. Prepare ...b5 instead.
+Qd2
+b5 Threatens ...b4, which would hit the defender of e4.
+Bd3
+Nbd7 Supports ...e5.
+Nf3
+e5 Take your share of the centre before White attacks.
+dxe5
+dxe5 The position is much less dangerous with the centre fixed.
+h3
+Bb7 Points at e4, ready for ...c5 or ...b4.
+O-O
+Bg7 Now that White has castled short, this is safe.`,
+      middlegame:
+        'White\'s attack has lost most of its force because both kings go to the same side. White is a little better developed. Your task is to finish castling and then use your queenside space.',
+      yourPlans: [
+        'Castle at once.',
+        'Use ...a6 and ...c5 to open the b7 bishop.',
+        'Bring the d7 knight to c5 when the square is available.',
+      ],
+      theirPlans: [
+        'Undermine your queenside with a4.',
+        'Trade dark-squared bishops with Bh6.',
+      ],
+      arrows: ['e8g8', 'a7a6'],
+    },
+  ],
+}
+
+export const scandinavian: OpeningSource = {
+  id: 'scandinavian',
+  name: 'Scandinavian Defence',
+  side: 'black',
+  eco: 'B01',
+  tagline: 'Challenge e4 on move one and play the same set-up every time.',
+  overview:
+    'You remove White\'s e-pawn immediately. It costs a little time because your queen comes out early, but the positions are easy to understand and White has few ways to avoid them. The structure is much like the Caro-Kann.',
+  ideas: [
+    'The set-up is ...c6, ...Nf6, ...Bf5 and ...e6. The c6 pawn gives your queen a way home.',
+    'Get the light-squared bishop out before ...e6.',
+    'You are slightly behind in development, so stay solid and don\'t open the game early.',
+  ],
+  structure:
+    'White has a d4 pawn and more space. You have c6 and e6, which control d5 and give nothing to attack. ...c5 or ...e5 frees your game later.',
+  stem: `
+e4
+d5 Challenges e4 immediately.
+exd5
+Qxd5 Recaptures. The queen will have to move again, and that is the known cost.`,
+  lines: [
+    {
+      id: 'scandi-main',
+      name: 'Main line, 3...Qa5',
+      kind: 'main',
+      summary: 'The classical set-up with a solid structure and a queen that returns to c7.',
+      moves: `
+Nc3 Develops with an attack on your queen.
+Qa5 Keeps the queen active and pins the c3 knight if d4 is played.
+d4
+Nf6 Develops and controls e4 and d5.
+Nf3
+c6 Gives the queen a retreat and takes d5 from White's pieces.
+Bc4
+Bf5 Gets the bishop out before ...e6.
+Bd2 Threatens a discovered attack on your queen.
+e6 Completes the structure and covers d5 again.
+Qe2
+Bb4 Develops and meets the discovery by pinning the knight.
+O-O-O
+Nbd7 Finishes minor piece development.
+a3
+Bxc3 Trade, as the bishop has done its work.
+Bxc3
+Qc7 Safely home. The queen supports ...e5 and ...c5.`,
+      middlegame:
+        'White has the bishop pair and a little more space. You are solid and have no weaknesses. The kings may end up on opposite sides, so each move with your queenside pawns counts.',
+      yourPlans: [
+        'Castle, usually kingside, and start with ...b5 to gain time on the bishop.',
+        'Put a knight on d5 to block the d-file and trade the c3 bishop.',
+        'Keep control of e4 with your f5 bishop.',
+      ],
+      theirPlans: [
+        'Play Ne5 and push the kingside pawns.',
+        'Break with d5 to open lines for the bishops.',
+      ],
+      arrows: ['b7b5', 'f6d5'],
+    },
+    {
+      id: 'scandi-nf3',
+      name: '3.Nf3, active line',
+      kind: 'sideline',
+      summary: 'White delays Nc3, so your queen stays in the centre. Castle long and attack.',
+      moves: `
+Nf3
+Bg4 Pins the knight. Without Nc3, your queen isn't being chased.
+Be2
+Nc6 Develops quickly and prepares to castle long.
+d4
+O-O-O Puts the rook on d8, opposite White's d-pawn.
+Be3
+Nf6 Brings out the last knight.
+O-O
+Qf5 Avoids c4 with tempo and moves towards the kingside.
+c4
+e5 Opens the centre while your pieces are more active.
+d5
+e4 Ignore the threat to c6 and create a bigger one.
+Nd4
+Nxd4 Remove the centralised knight.
+Bxd4
+Bxe2 Trade before the bishop can be trapped or bypassed.
+Qxe2
+Bd6 Points at h2. All your pieces face the kingside.`,
+      middlegame:
+        'The kings are on opposite sides and you have active pieces near White\'s king. White has a queenside pawn majority that will come at yours. Play with energy.',
+      yourPlans: [
+        'Play ...Ng4 to threaten h2.',
+        'Bring the h8 rook to e8 to support the e4 pawn.',
+        'Use the e5 square for a queen or bishop.',
+      ],
+      theirPlans: [
+        'Advance the queenside pawns with b4 and c5.',
+        'Develop with Nc3 and attack e4, or trade on f6.',
+      ],
+      arrows: ['f6g4', 'h8e8'],
+      moment: {
+        at: '10.Nd4',
+        san: 'dxc6',
+        then: ['Rxd1', 'Rxd1', 'exf3', 'Rd8+', 'Kxd8'],
+        kind: 'punish',
+        why: 'White takes the knight and misses that the d-pawn was shielding the queen. ...Rxd1 wins her, and White\'s follow-up doesn\'t bring enough back.',
+      },
+    },
+    {
+      id: 'scandi-advance',
+      name: '2.e5 Advance',
+      kind: 'sideline',
+      stemPlies: 2,
+      summary: 'A common club reply. You get a French or Caro-Kann with your bishop already free.',
+      moves: `
+e5
+Bf5 A better French: the bishop is outside the chain.
+d4
+e6 Supports d5 and opens the other bishop.
+Bd3
+Bxd3 Trade White's good bishop.
+Qxd3
+c5 Attack the base of the chain. You haven't spent a move on ...c6 as in the Caro-Kann.
+c3
+Nc6 Adds pressure on d4.
+Nf3
+Qb6 Attacks b2 and d4 together.
+O-O
+Nge7 Heads for f5, where it attacks d4 again.
+dxc5
+Qxc5 The c-file is open and White's centre is smaller.
+Be3
+Qa5 Keeps the queen active and out of reach.`,
+      middlegame:
+        'You are fully equal and arguably more comfortable. The e5 pawn has lost its support from d4 and needs constant protection.',
+      yourPlans: [
+        'Put the knight on f5 to hit the e3 bishop, or on g6 to attack e5.',
+        'Use the c-file with ...Rc8.',
+        'Play ...Qa6 to trade queens when the endgame suits you.',
+      ],
+      theirPlans: [
+        'Use d4 for a knight or bishop.',
+        'Gain queenside space with b4.',
+      ],
+      arrows: ['e7f5', 'a8c8'],
+      moment: {
+        at: '6.c3',
+        san: 'dxc5',
+        then: ['Nc6', 'Nf3', 'Bxc5'],
+        kind: 'punish',
+        why: 'Taking on c5 gives up the centre. You develop with tempo, regain the pawn, and the e5 pawn is left without support.',
+      },
+    },
+  ],
+}

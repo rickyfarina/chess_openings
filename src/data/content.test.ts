@@ -4,9 +4,9 @@ import { allLines, isYourPly, moveLabel, openings } from './index'
 
 /** Loading ./index already proves that every line is legal: it throws otherwise. */
 describe('opening content', () => {
-  it('has 12 openings, 6 per side, with unique ids', () => {
-    expect(openings).toHaveLength(12)
-    expect(openings.filter((o) => o.side === 'white')).toHaveLength(6)
+  it('has 18 openings, 7 for White and 11 for Black, with unique ids', () => {
+    expect(openings).toHaveLength(18)
+    expect(openings.filter((o) => o.side === 'white')).toHaveLength(7)
     expect(new Set(openings.map((o) => o.id)).size).toBe(openings.length)
     expect(new Set(allLines.map((l) => l.id)).size).toBe(allLines.length)
   })
