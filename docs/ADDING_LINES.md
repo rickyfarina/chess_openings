@@ -22,8 +22,8 @@ that, and leave niche sidelines out. The answers must fit together. One opening 
 | Queen's Gambit Declined | done: 19 lines |
 | Nimzo-Indian | done: 18 lines |
 | King's Indian | done: 20 lines |
-| Grünfeld | next |
-| Pirc | |
+| Grünfeld | done: 20 lines |
+| Pirc | next |
 | English | |
 | Catalan | |
 
