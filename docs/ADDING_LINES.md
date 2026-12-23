@@ -12,8 +12,8 @@ together. One opening is done at a time, in the order below.
 | Ruy Lopez | done: 67 lines |
 | Scotch | done: 51 lines |
 | London | done: 84 lines |
-| Queen's Gambit | next |
-| 1...e5 (Black) | |
+| Queen's Gambit | done: 161 lines |
+| 1...e5 (Black) | next |
 | Caro-Kann | |
 | French | |
 | Najdorf | |
