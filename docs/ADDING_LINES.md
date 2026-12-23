@@ -24,7 +24,8 @@ that, and leave niche sidelines out. The answers must fit together. One opening 
 | King's Indian | done: 20 lines |
 | Grünfeld | done: 20 lines |
 | Pirc | done: 22 lines |
-| English | next |
+| Italian: add 2...d6 and 2...Nf6 | next (15% and 11% of replies to 2.Nf3, no line for either) |
+| English | |
 | Catalan | |
 
 The larger counts are from before the limit of 20. The extra lines are still in the data files,
