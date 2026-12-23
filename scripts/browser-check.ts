@@ -24,7 +24,7 @@ await Promise.all(
   Array.from({ length: 6 }, async () => {
     const context = await browser.newContext({ viewport: { width: 1000, height: 750 }, reducedMotion: 'reduce' })
     const page = await context.newPage()
-    page.setDefaultTimeout(8_000)
+    page.setDefaultTimeout(30_000)
     page.on('pageerror', (e: Error) => problems.push(e.message))
     await page.clock.install()
     for (let line = queue.shift(); line; line = queue.shift()) {

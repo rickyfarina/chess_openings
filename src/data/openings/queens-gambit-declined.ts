@@ -8,8 +8,9 @@ export const queensGambitDeclined: OpeningSource = {
   lines: [
     {
       id: 'qgd-tartakower',
-      name: 'Tartakower Variation',
+      name: '3.Nc3 Nf6 4.Bg5 Be7 5.e3 O-O 6.Nf3 h6 7.Bh4 b6 8.cxd5',
       kind: 'main',
+      group: '2.c4 e6',
       moves: 'd4 d5 c4 e6 Nc3 Nf6 Bg5 Be7 e3 O-O Nf3 h6 Bh4 b6 cxd5 Nxd5 Bxe7 Qxe7 Nxd5 exd5 Rc1 Be6 Qa4 c5 Qa3 Rc8',
       yourPlans: [
         'Develop the knight to d7 and then f6 to support d5.',
@@ -24,19 +25,20 @@ export const queensGambitDeclined: OpeningSource = {
     },
     {
       id: 'qgd-exchange',
-      name: 'Exchange Variation',
+      name: '3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 Nbd7',
       kind: 'main',
+      group: '2.c4 e6',
       moves: 'd4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Nbd7 e3 c6 Bd3 Be7 Qc2 O-O Nf3 Re8 O-O Nf8 Rab1 a5 a3 Ng6',
       yourPlans: [
         'Occupy e4 with a knight, which also trades bishops.',
-        'Bring the c8 bishop to g4, or trade it for the d3 bishop.',
+        'Develop the c8 bishop to d7 and play ...Bf8 to open the e-file.',
         'After b4 and axb4, use the open a-file.',
       ],
       theirPlans: [
         'Carry out the minority attack with b4 and b5.',
         'Trade minor pieces so that c6 is harder for you to defend.',
       ],
-      arrows: ['f6e4', 'c8g4'],
+      arrows: ['f6e4', 'c8d7', 'e7f8'],
       moment: {
         at: '6.e3',
         san: 'Nxd5',
@@ -47,8 +49,9 @@ export const queensGambitDeclined: OpeningSource = {
     },
     {
       id: 'qgd-bf4',
-      name: '5.Bf4 System',
+      name: '3.Nc3 Nf6 4.Nf3 Be7 5.Bf4',
       kind: 'main',
+      group: '2.c4 e6',
       moves: 'd4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bf4 O-O e3 c5 dxc5 Bxc5 Qc2 Nc6 a3 Qa5 Rd1 Be7 Nd2 e5 Bg5 d4 Nb3 Qd8',
       yourPlans: [
         'Play ...a5 to push the b3 knight away with ...a4.',
@@ -63,8 +66,9 @@ export const queensGambitDeclined: OpeningSource = {
     },
     {
       id: 'qgd-colle',
-      name: 'Against the Colle System',
+      name: '2...Nf6 3.e3 e6 4.Bd3 c5 5.c3',
       kind: 'sideline',
+      group: '2.Nf3',
       moves: 'd4 d5 Nf3 Nf6 e3 e6 Bd3 c5 c3 Nc6 Nbd2 Bd6 O-O O-O dxc5 Bxc5 e4 Qc7 Qe2 h6 Bc2 Bb6',
       yourPlans: [
         "Trade on e4 when it leaves White's pieces awkward.",
@@ -79,8 +83,9 @@ export const queensGambitDeclined: OpeningSource = {
     },
     {
       id: 'qgd-catalan',
-      name: 'Against the Catalan',
+      name: '3.Nf3 Nf6 4.g3 Be7 5.Bg2',
       kind: 'sideline',
+      group: '2.c4 e6',
       moves: 'd4 d5 c4 e6 Nf3 Nf6 g3 Be7 Bg2 O-O O-O dxc4 Qc2 a6 Qxc4 b5 Qc2 Bb7 Bd2 Be4 Qc1 Nbd7',
       yourPlans: [
         'Play ...c5 as soon as it works.',
@@ -95,8 +100,9 @@ export const queensGambitDeclined: OpeningSource = {
     },
     {
       id: 'qgd-london',
-      name: 'Against the London System',
+      name: '2...Nf6 3.e3 c5 4.c3 Nc6 5.Nd2',
       kind: 'sideline',
+      group: '2.Bf4',
       moves: 'd4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2 e6 Ngf3 Bd6 Bg3 O-O Bd3 b6 Ne5 Bb7 f4 Ne7 O-O Ne4',
       yourPlans: [
         'Win the bishop pair with ...Nxg3.',
@@ -108,6 +114,218 @@ export const queensGambitDeclined: OpeningSource = {
         'Swing a rook to h3 through f3.',
       ],
       arrows: ['e4g3', 'f7f6', 'e7f5'],
+    },
+    {
+      id: 'qgd-nc3-bf4',
+      name: '2...Nf6 3.Bf4 e6',
+      kind: 'sideline',
+      group: '2.Nc3',
+      moves: 'd4 d5 Nc3 Nf6 Bf4 e6 Nb5 Na6 e3 Be7 Nf3 O-O h4 c6 Nc3 Qb6 a3 c5 Ne5 Bd7 Rh3 Rac8 Bg5 Nb8',
+      yourPlans: [
+        'Bring the d7 bishop to e8 to clear d7 for a knight.',
+        'Keep the queen aimed at b2, which White has to guard.',
+        'Trade on d4 to open the c-file for the c8 rook.',
+      ],
+      theirPlans: [
+        'Swing the h3 rook to g3 and attack g7.',
+        'Trade the f6 knight with Ng4.',
+      ],
+      arrows: ['d7e8', 'c5d4'],
+    },
+    {
+      id: 'qgd-e3-f4',
+      name: '2...Nf6 3.Bd3 c5 4.c3 Nc6 5.f4',
+      kind: 'sideline',
+      group: '2.e3',
+      moves: 'd4 d5 e3 Nf6 Bd3 c5 c3 Nc6 f4 Bg4 Nf3 e6 O-O Bd6 Qe1 O-O Ne5 Bf5 Qe2 Ne7 Nd2 Rc8 a4 Qc7',
+      yourPlans: [
+        'Gain queenside space with ...c4, which also chases the d3 bishop.',
+        'Trade light-squared bishops on d3.',
+        'Use ...Ng6 to put pressure on f4 and e5.',
+      ],
+      theirPlans: [
+        'Push g4 to chase the f5 bishop.',
+        'Gain space with a5.',
+      ],
+      arrows: ['c5c4', 'f5d3', 'e7g6'],
+    },
+    {
+      id: 'qgd-bf4-nf3',
+      name: '2...Nf6 3.Nf3 c5 4.e3 Nc6 5.Nbd2',
+      kind: 'sideline',
+      group: '2.Bf4',
+      moves: 'd4 d5 Bf4 Nf6 Nf3 c5 e3 Nc6 Nbd2 Qb6 dxc5 Qxb2 Rb1 Qc3 Bb5 e6 O-O Be7 e4 O-O e5 Nd7',
+      yourPlans: [
+        'Take the e5 pawn if White leaves it.',
+        'Win back the c5 pawn with the d7 knight.',
+        'Bring the queen home through a5.',
+      ],
+      theirPlans: [
+        'Chase the queen with Nb3 or Rb3.',
+        'Guard e5 with Re1.',
+      ],
+      arrows: ['d7c5', 'c6e5', 'a7a6'],
+    },
+    {
+      id: 'qgd-nf3-bf4',
+      name: '2...Nf6 3.Bf4 c5 4.e3 Nc6 5.c3',
+      kind: 'sideline',
+      group: '2.Nf3',
+      moves: 'd4 d5 Nf3 Nf6 Bf4 c5 e3 Nc6 c3 Qb6 Qb3 c4 Qc2 Bf5 Qc1 e6 Nbd2 Be7 Be2 O-O O-O Rfc8 h3 Qd8',
+      yourPlans: [
+        'Expand on the queenside with ...b5 and ...a5.',
+        'Play ...h6 to give the f5 bishop a square.',
+      ],
+      theirPlans: [
+        'Trade the f5 bishop with Nh4.',
+        'Push g4 to gain space on the kingside.',
+      ],
+      arrows: ['b7b5', 'h7h6'],
+    },
+    {
+      id: 'qgd-nf3-bg5',
+      name: '2...Nf6 3.Bg5 Ne4',
+      kind: 'sideline',
+      group: '2.Nf3',
+      moves: 'd4 d5 Nf3 Nf6 Bg5 Ne4 Bf4 c5 e3 Qb6 Qc1 Nc6 c3 Bf5 Nbd2 e6 Nxe4 Bxe4 Be2 Be7 O-O O-O Qd2 h6',
+      yourPlans: [
+        'Put the rooks on c8 and d8.',
+        'Keep the e4 bishop, or trade it for the f3 knight.',
+        'Play ...c4 to gain space when it suits you.',
+      ],
+      theirPlans: [
+        'Play Ne5 and then f3 to push the e4 bishop back.',
+        'Take on c5 to open the d-file.',
+      ],
+      arrows: ['a8c8', 'f8d8'],
+    },
+    {
+      id: 'qgd-e3',
+      name: '3.e3 Nf6 4.Nc3 Be7',
+      kind: 'sideline',
+      group: '2.c4 e6',
+      moves: 'd4 d5 c4 e6 e3 Nf6 Nc3 Be7 Nf3 O-O Bd3 dxc4 Bxc4 a6 O-O b5 Bd3 Bb7 a3 c5 dxc5 Bxc5 b4 Be7',
+      yourPlans: [
+        'Develop with ...Nbd7.',
+        'Bring the queen to b6 and a rook to d8.',
+        'Use the long diagonal for the b7 bishop.',
+      ],
+      theirPlans: [
+        'Prepare e4 with Qe2 and Rd1.',
+        'Develop the bishop to b2.',
+      ],
+      arrows: ['b8d7', 'd8b6'],
+    },
+    {
+      id: 'qgd-bd3',
+      name: '3.Nc3 Nf6 4.Nf3 Be7 5.Bg5 O-O 6.e3 h6 7.Bh4 b6 8.Bd3',
+      kind: 'sideline',
+      group: '2.c4 e6',
+      moves: 'd4 d5 c4 e6 Nc3 Nf6 Nf3 Be7 Bg5 O-O e3 h6 Bh4 b6 Bd3 Bb7 O-O Nbd7 Qe2 c5 Rfd1 Ne4',
+      yourPlans: [
+        'Win a piece on h4 if White forgets about the bishop.',
+        'Trade on d4 to open the c-file.',
+        'Put a rook on c8.',
+      ],
+      theirPlans: [
+        'Trade bishops on e7.',
+        'Take on e4 or push the knight back to stop your centre play.',
+      ],
+      arrows: ['e7h4', 'c5d4', 'a8c8'],
+    },
+    {
+      id: 'qgd-bg5',
+      name: '2...h6 3.Bh4 c6',
+      kind: 'sideline',
+      group: '2.Bg5',
+      moves: 'd4 d5 Bg5 h6 Bh4 c6 e3 Qb6 Qc1 e5 Nf3 e4 Nfd2 Ne7 c4 Nf5 Bg3 Nxg3 hxg3 Be6 Nc3 Be7 f3 Nd7',
+      yourPlans: [
+        'Castle, then back up e4 with ...f5.',
+        'Put a rook on c8.',
+      ],
+      theirPlans: [
+        'Take on e4 to break up the pawn chain.',
+        'Open the c-file with cxd5.',
+      ],
+      arrows: ['e8g8', 'f7f5', 'a8c8'],
+    },
+    {
+      id: 'qgd-c3-bf4',
+      name: '2...Nf6 3.Bf4 e6',
+      kind: 'sideline',
+      group: '2.c3',
+      moves: 'd4 d5 c3 Nf6 Bf4 e6 e3 Bd6 Bg3 O-O Nd2 c5 Ngf3 Qc7 dxc5 Qxc5 Bd3 Nbd7 e4 dxe4 Nxe4 Nxe4',
+      yourPlans: [
+        'Take on g3 and enjoy the bishop pair.',
+        'Play ...Nf6 to hit the e4 bishop.',
+      ],
+      theirPlans: [
+        'Recapture on e4, then use the h-file after hxg3.',
+        'Castle and put a rook on d1.',
+      ],
+      arrows: ['d6g3', 'd7f6'],
+    },
+    {
+      id: 'qgd-x-nxd5',
+      name: '3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 Nbd7 6.Nxd5?',
+      kind: 'sideline',
+      group: '2.c4 e6',
+      moves: 'd4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Nbd7 Nxd5 Nxd5 Bxd8 Bb4+ Qd2 Bxd2+ Kxd2 Kxd8',
+      mistake: '6.Nxd5',
+      yourPlans: [
+        'You are a piece up for a pawn, so trade pieces.',
+        'Bring the h8 rook to e8.',
+        'Use ...f5 to break up a white pawn centre.',
+      ],
+      theirPlans: [],
+      arrows: [],
+    },
+    {
+      id: 'qgd-x-bdg-qxf3',
+      name: '2...dxe4 3.Nc3 Nf6 4.f3 exf3 5.Qxf3?',
+      kind: 'sideline',
+      group: '2.e4',
+      moves: 'd4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Qxf3 Qxd4 Be3 Qh4+ g3 Qg4 Qf2 Qf5 Nf3 Ng4 Qe2 Nxe3 Qxe3 e6 Bb5+ Nd7',
+      mistake: '5.Qxf3',
+      yourPlans: [
+        'You are two pawns up. Take on c2 if White leaves it.',
+        'Develop with ...Bd6 or ...Bb4, then castle.',
+        'Play ...a6 or ...c6 to push the b5 bishop back.',
+      ],
+      theirPlans: [],
+      arrows: [],
+    },
+    {
+      id: 'qgd-e4',
+      name: '2...dxe4 3.Nc3 Nf6 4.f3 exf3 5.Nxf3',
+      kind: 'sideline',
+      group: '2.e4',
+      moves: 'd4 d5 e4 dxe4 Nc3 Nf6 f3 exf3 Nxf3 g6 Bc4 Bg7 O-O O-O Qe1 Nc6 Qh4 Bg4 Be3 e6 Ne5 Bf5 Nxc6 bxc6',
+      yourPlans: [
+        'You are a pawn up, so trade queens and minor pieces.',
+        'Play ...Ng4 to hit e3 and uncover the queen against h4.',
+        'Undouble the c-pawns with ...c5, or use the b-file.',
+      ],
+      theirPlans: [
+        'Attack your king with Bg5 or Bh6.',
+        'Put the rooks on d1 and f1 behind the open files.',
+      ],
+      arrows: ['f6g4', 'c6c5', 'a8b8'],
+    },
+    {
+      id: 'qgd-x-dxc5-b5',
+      name: '2...Nf6 3.e3 c5 4.dxc5 e6 5.b4 a5 6.b5?',
+      kind: 'sideline',
+      group: '2.Bf4',
+      moves: 'd4 d5 Bf4 Nf6 e3 c5 dxc5 e6 b4 a5 b5 Bxc5 Nf3 Nbd7 Bd3 Ne4 O-O g5 Bg3 Nxg3 hxg3 g4 Nh4 Ne5',
+      mistake: '6.b5',
+      yourPlans: [
+        'Take on f3 or d3 with the e5 knight.',
+        'Use the g4 pawn to keep the h4 knight out of play.',
+        'Put a rook on g8 to support the g4 pawn.',
+      ],
+      theirPlans: [],
+      arrows: [],
     },
   ],
 }
