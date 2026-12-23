@@ -1,5 +1,6 @@
 import { Chess } from 'chess.js'
 import frequency from './frequency.json'
+import shown from './shown.json'
 import type { Line, Opening, OpeningSource, Tier } from './types'
 import { italian } from './openings/italian'
 import { ruyLopez } from './openings/ruy-lopez'
@@ -33,27 +34,26 @@ const tierOf = (percent: number, mistake?: string): Tier =>
 
 /** Turns the authored text into playable lines in the order they are listed. Throws on an illegal move. */
 export function buildOpening(source: OpeningSource): Opening {
-  return {
-    ...source,
-    lines: source.lines.map((line): Line => {
-      const moves = line.moves.split(' ')
-      const chess = new Chess()
-      const fens = [chess.fen()]
-      moves.forEach((san, ply) => {
-        try {
-          chess.move(san)
-        } catch {
-          throw new Error(`${line.id}: ${moveLabel(ply, san)} is not legal`)
-        }
-        fens.push(chess.fen())
-      })
-      const percent = (frequency as Record<string, number>)[line.id] ?? 0
-      return {
-        ...line, openingId: source.id, side: source.side, moves, fens,
-        frequency: percent, tier: tierOf(percent, line.mistake),
+  const everyLine = source.lines.map((line): Line => {
+    const moves = line.moves.split(' ')
+    const chess = new Chess()
+    const fens = [chess.fen()]
+    moves.forEach((san, ply) => {
+      try {
+        chess.move(san)
+      } catch {
+        throw new Error(`${line.id}: ${moveLabel(ply, san)} is not legal`)
       }
-    }).sort((a, b) => Number(!!b.mistake) - Number(!!a.mistake) || b.frequency - a.frequency),
-  }
+      fens.push(chess.fen())
+    })
+    const visible = (shown as Record<string, number>)[line.id]
+    const percent = visible ?? (frequency as Record<string, number>)[line.id] ?? 0
+    return {
+      ...line, openingId: source.id, side: source.side, moves, fens,
+      frequency: percent, tier: tierOf(percent, line.mistake), hidden: visible === undefined,
+    }
+  }).sort((a, b) => Number(!!b.mistake) - Number(!!a.mistake) || b.frequency - a.frequency)
+  return { ...source, everyLine, lines: everyLine.filter((l) => !l.hidden) }
 }
 
 /** Move label with its number: ply 0 "e4" -> "1.e4", ply 1 "e5" -> "1...e5". */
@@ -67,7 +67,10 @@ export function isYourPly(line: Pick<Line, 'side'>, ply: number): boolean {
 }
 
 export const openings: Opening[] = sources.map(buildOpening)
-export const allLines: Line[] = openings.flatMap((o) => o.lines)
+/** Every line, hidden ones included. */
+export const allLines: Line[] = openings.flatMap((o) => o.everyLine)
+/** The lines on the site. */
+export const shownLines: Line[] = openings.flatMap((o) => o.lines)
 
 export const findOpening = (id: string) => openings.find((o) => o.id === id)
 /** How a heading appears in an address, e.g. "punish". */

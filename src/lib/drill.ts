@@ -25,7 +25,7 @@ export function judgeMove(line: Line, ply: number, san: string): Verdict {
   }
 
   const here = positionKey(line.fens[ply])
-  const names = (findOpening(line.openingId)?.lines ?? [])
+  const names = (findOpening(line.openingId)?.everyLine ?? [])
     .filter((other) => other.id !== line.id)
     .filter((other) =>
       other.fens.some((fen, i) => positionKey(fen) === here && other.moves[i] === san),

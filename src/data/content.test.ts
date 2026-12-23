@@ -11,6 +11,13 @@ describe('opening content', () => {
     expect(new Set(allLines.map((l) => l.id)).size).toBe(allLines.length)
   })
 
+  it('shows at most 20 lines an opening, main lines among them', () => {
+    for (const o of openings) {
+      expect(o.lines.length, o.id).toBeLessThanOrEqual(20)
+      expect(o.everyLine.filter((l) => l.kind === 'main' && l.hidden), o.id).toEqual([])
+    }
+  })
+
   it('has sidelines for every opening', () => {
     for (const o of openings) expect(o.lines.length, o.id).toBeGreaterThanOrEqual(5)
   })
@@ -67,7 +74,7 @@ describe('opening content', () => {
   )
 
   it('has no line that is just the start of another', () => {
-    for (const { lines } of openings) {
+    for (const { everyLine: lines } of openings) {
       const played = lines.map((l) => l.moves.join(' '))
       played.forEach((a, i) =>
         played.forEach((b, j) => i !== j && expect(b.startsWith(a)).toBe(false)),

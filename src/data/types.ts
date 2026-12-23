@@ -49,12 +49,16 @@ export interface Line extends Omit<LineSource, 'moves'> {
   /** Estimated percentage of games, from frequency.json. */
   frequency: number
   tier: Tier
+  /** Kept in the data but left off the site: too rare to be worth learning now. */
+  hidden: boolean
   moves: string[]
   /** Position before each move, plus the final one. Length is moves.length + 1. */
   fens: string[]
 }
 
 export interface Opening extends Omit<OpeningSource, 'lines'> {
-  /** Punished mistakes first, then the rest; most common first in each. */
+  /** The lines on the site. Punished mistakes first, then the rest; most common first in each. */
   lines: Line[]
+  /** Those and the hidden ones. */
+  everyLine: Line[]
 }

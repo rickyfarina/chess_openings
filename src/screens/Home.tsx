@@ -1,13 +1,13 @@
 import { useRef, useState } from 'react'
 import { MiniBoard } from '../components/Board'
-import { allLines, openings, type Opening } from '../data'
+import { openings, shownLines, type Opening } from '../data'
 import { getProgress, importProgress, serialise, useProgress } from '../lib/progress'
 import { dueLabel, isDue, statusOf } from '../lib/schedule'
 
 export function Home() {
   const progress = useProgress()
   const now = Date.now()
-  const started = allLines.filter((l) => progress[l.id])
+  const started = shownLines.filter((l) => progress[l.id])
   const due = started.filter((l) => isDue(progress[l.id], now))
   const next = started.map((l) => progress[l.id]).sort((a, b) => a.due - b.due)[0]
 

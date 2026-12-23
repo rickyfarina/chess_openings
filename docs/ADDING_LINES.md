@@ -1,8 +1,8 @@
 # Building out an opening
 
-The goal is one opening known thoroughly before the next is started: every reply that
-turns up in club games (about 1600-2150 on Lichess) has an answer, and the answers fit
-together. One opening is done at a time, in the order below.
+The goal is about 20 lines an opening: 15 that cover most of what turns up in club games
+(about 1600-2150 on Lichess) and the 5 commonest mistakes to punish. Don't write more than
+that, and leave niche sidelines out. The answers must fit together. One opening is done at a time, in the order below.
 
 ## Queue
 
@@ -18,8 +18,8 @@ together. One opening is done at a time, in the order below.
 | French | done: 281 lines |
 | Najdorf | done: 398 lines |
 | Scandinavian | done: 294 lines |
-| Slav | next |
-| Queen's Gambit Declined | |
+| Slav | done: 295 lines |
+| Queen's Gambit Declined | next |
 | Nimzo-Indian | |
 | King's Indian | |
 | Grünfeld | |
@@ -27,11 +27,15 @@ together. One opening is done at a time, in the order below.
 | English | |
 | Catalan | |
 
+The larger counts are from before the limit of 20. The extra lines are still in the data files,
+hidden from the site. `npm run frequency` picks the 20 and writes `src/data/shown.json`; to show
+more, raise `SHOWN_LINES` or `SHOWN_MISTAKES` in `scripts/frequency.ts` and run it again.
+
 ## Steps
 
 1. `npm install`, then `npm install --no-save stockfish`.
 2. `npm run explore -- gaps <opening>` lists replies nobody has prepared for. Add the
-   standard theory branches the small sample misses.
+   standard theory branches the small sample misses. Take the most common ones only.
 3. `npm run explore -- walk <side> 23 <moves>, <moves>` extends each candidate. It uses
    master games while at least 5 remain and Stockfish after that. Read the result: end a
    line in a settled position, not in the middle of an exchange, and don't use a move
@@ -45,7 +49,7 @@ together. One opening is done at a time, in the order below.
 6. Punish mistakes. This matters as much as the theory: most opponents leave it early and
    badly. `npm run explore -- mistakes <opening>` lists the bad moves club players really
    make from positions the lines reach, what each costs, and Stockfish's answer. Write a
-   line for each one a player could plausibly make, extended with `walk` until the
+   line for the five most likely ones, extended with `walk` until the
    advantage is clear and settled. Set `mistake` to the bad move (such as `4...Na5`), put
    the reasons it works in `yourPlans` (one or two short points) and leave `theirPlans`
    empty. Lines already written that answer a mistake get `mistake` too. `verify` checks
@@ -65,8 +69,8 @@ together. One opening is done at a time, in the order below.
    npm run explore -- gaps <opening>
    ```
 
-   An opening is done when `verify` reports 0 problems and `gaps` lists nothing at 1% or
-   more, and every plausible move from `mistakes` is covered (for openings with under 100 sample games, use judgement).
+   An opening is done when it has about 20 lines, `verify` reports 0 problems and `gaps` lists no
+   reply at 5% or more.
 
    If the only flag left names the played move itself as the better one (Scandinavian
    5...Bxf3 at the default 0.7 seconds a move), re-run the whole opening with
