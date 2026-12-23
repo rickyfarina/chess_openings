@@ -1,6 +1,6 @@
 import { Chess } from 'chess.js'
 import { describe, expect, it } from 'vitest'
-import { allLines, groupsOf, isYourPly, moveLabel, openings } from './index'
+import { allLines, isYourPly, moveLabel, openings, tiersOf } from './index'
 
 /** Loading ./index already proves that every line is legal: it throws otherwise. */
 describe('opening content', () => {
@@ -33,10 +33,13 @@ describe('opening content', () => {
     }
   })
 
-  it('lists the lines of each group together', () => {
+  it('orders lines from most to least common', () => {
+    // A line without a figure means `npm run frequency` has not been run for it.
+    for (const l of allLines) expect(l.frequency, l.id).toBeGreaterThan(0)
     for (const o of openings) {
-      const order = groupsOf(o).flatMap((g) => o.lines.filter((l) => l.group === g))
-      expect(o.lines.map((l) => l.id)).toEqual(order.map((l) => l.id))
+      const figures = o.lines.map((l) => l.frequency)
+      expect(figures).toEqual([...figures].sort((a, b) => b - a))
+      expect(['Common', 'Occasional', 'Rare'].filter((t) => tiersOf(o).includes(t as never))).toEqual(tiersOf(o))
     }
   })
 

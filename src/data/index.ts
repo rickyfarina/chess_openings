@@ -1,5 +1,6 @@
 import { Chess } from 'chess.js'
-import type { Line, Opening, OpeningSource } from './types'
+import frequency from './frequency.json'
+import type { Line, Opening, OpeningSource, Tier } from './types'
 import { italian } from './openings/italian'
 import { ruyLopez } from './openings/ruy-lopez'
 import { scotch } from './openings/scotch'
@@ -27,7 +28,9 @@ const sources: OpeningSource[] = [
   queensGambitDeclined, slav, nimzoIndian, kingsIndian, grunfeld,
 ]
 
-/** Turns the authored text into playable lines. Throws on an illegal move. */
+const tierOf = (percent: number): Tier => (percent >= 3 ? 'Common' : percent >= 1 ? 'Occasional' : 'Rare')
+
+/** Turns the authored text into playable lines, most common first. Throws on an illegal move. */
 export function buildOpening(source: OpeningSource): Opening {
   return {
     ...source,
@@ -43,9 +46,12 @@ export function buildOpening(source: OpeningSource): Opening {
         }
         fens.push(chess.fen())
       })
-      const group = line.group ?? (line.kind === 'main' ? 'Main lines' : 'Sidelines')
-      return { ...line, group, openingId: source.id, side: source.side, moves, fens }
-    }),
+      const percent = (frequency as Record<string, number>)[line.id] ?? 0
+      return {
+        ...line, openingId: source.id, side: source.side, moves, fens,
+        frequency: percent, tier: tierOf(percent),
+      }
+    }).sort((a, b) => b.frequency - a.frequency),
   }
 }
 
@@ -64,6 +70,6 @@ export const allLines: Line[] = openings.flatMap((o) => o.lines)
 
 export const findOpening = (id: string) => openings.find((o) => o.id === id)
 /** The headings an opening's lines are listed under, in order. */
-export const groupsOf = (opening: Opening) => [...new Set(opening.lines.map((l) => l.group))]
+export const tiersOf = (opening: Opening) => [...new Set(opening.lines.map((l) => l.tier))]
 
 export const findLine = (id: string) => allLines.find((l) => l.id === id)

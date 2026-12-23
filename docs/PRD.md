@@ -59,7 +59,9 @@ It is a personal tool. No accounts, payments or social features.
     Scandinavian, Pirc.
   - **Black against 1.d4:** Queen's Gambit Declined, Slav, Nimzo-Indian, King's
     Indian, Grünfeld.
-- A built-out opening is divided into groups by variation, each with its own mixed drill.
+- An opening's lines run from most to least common under three headings, Common,
+  Occasional and Rare, each with its own mixed drill. Built-out openings also show each
+  line's variation.
 - Each line ends with short plans for both sides, and where useful has one critical moment: a
   mistake to avoid, a mistake to punish, or a tactic worth knowing.
 
@@ -145,7 +147,8 @@ plans are the best way to explain a position, so those remain editorial.
 - **v1.3 (done):** coverage for club play. Replies that were common in about 8,000 public
   Lichess games rated 1600-2150 but missing from the app were added, rarely played endings
   were re-routed, and every move was compared with the Lichess masters database.
-- **v2.0 (done):** text cut to plans and traps, groups by variation, Italian built out.
+- **v2.0 (done):** text cut to plans and traps, lines sorted by how often they are met,
+  openings built out one at a time.
 - **Next:** the other openings in the same depth, one at a time.
 - **v2 candidates:** play on against an engine from the end of a line; import games
   from Lichess or Chess.com and show where you left your preparation; sync.

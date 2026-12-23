@@ -1,4 +1,4 @@
-import { groupsOf, type Line, type Opening } from '../data'
+import { tiersOf, type Line, type Opening } from '../data'
 import { useProgress } from '../lib/progress'
 import { dueLabel, statusOf } from '../lib/schedule'
 
@@ -12,15 +12,15 @@ export function OpeningPage({ opening }: { opening: Opening }) {
           Drill all {opening.lines.length}
         </a>
       </div>
-      {groupsOf(opening).map((group, i) => {
-        const lines = opening.lines.filter((l) => l.group === group)
+      {tiersOf(opening).map((tier) => {
+        const lines = opening.lines.filter((l) => l.tier === tier)
         return (
-          <section key={group}>
+          <section key={tier}>
             <div className="group-head">
-              <h2>{group}</h2>
+              <h2>{tier}</h2>
               {lines.length > 1 && (
-                <a className="button small" href={`#/mixed/${opening.id}/${i}`}>
-                  Drill these {lines.length}<span className="sr-only">: {group}</span>
+                <a className="button small" href={`#/mixed/${opening.id}/${tier.toLowerCase()}`}>
+                  Drill these {lines.length}<span className="sr-only">: {tier}</span>
                 </a>
               )}
             </div>
@@ -42,6 +42,7 @@ function LineList({ lines }: { lines: Line[] }) {
         return (
           <li key={line.id}>
             <div>
+              {line.group && <p className="meta">{line.group}</p>}
               <h3>
                 <i className={`pip ${statusOf(p)}`} aria-hidden="true" /> {line.name}
               </h3>

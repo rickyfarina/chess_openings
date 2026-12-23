@@ -36,13 +36,17 @@ together. One opening is done at a time, in the order below.
    master games while at least 5 remain and Stockfish after that. Read the result: end a
    line in a settled position, not in the middle of an exchange, and don't use a move
    that only one weak game supports.
-4. Write the lines in `src/data/openings/<opening>.ts`. Give every line a `group`, name it
-   by its moves, and keep existing `id`s, since saved progress depends on them. Prefer one
+4. Write the lines in `src/data/openings/<opening>.ts`. Give every line a `group` (its
+   variation, shown above its name), name it by its moves, and keep existing `id`s, since saved progress depends on them. Prefer one
    answer per position for your side over several.
 5. Plans are short and written from the final position. No other prose: no move notes,
    summaries or introductions. Add a `moment` only for a real trap, and never state
    something in it that hasn't been checked.
-6. Check, and fix whatever is flagged:
+6. `npm run frequency -- <opening>` works out how often each line is met. The site uses
+   it to order the lines and list them under Common (3% of games or more), Occasional
+   (1-3%) and Rare. The tests fail for a line without a figure. Run it again whenever
+   lines are added or their moves change.
+7. Check, and fix whatever is flagged:
 
    ```bash
    npm test && npm run build
@@ -53,5 +57,5 @@ together. One opening is done at a time, in the order below.
 
    An opening is done when `verify` reports 0 problems and `gaps` lists nothing at 1% or
    more (for openings with under 100 sample games, use judgement).
-7. Update the queue above and the line count in `README.md`, commit, push to `main`, and
+8. Update the queue above and the line count in `README.md`, commit, push to `main`, and
    check that the published site has the new lines.

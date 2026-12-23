@@ -18,7 +18,7 @@ export interface LineSource {
   id: string
   name: string
   kind: 'main' | 'sideline'
-  /** Heading it is listed under, e.g. "Two Knights". Default: main lines / sidelines. */
+  /** The variation it belongs to, shown above its name, e.g. "Two Knights". */
   group?: string
   /** Every move from move 1, separated by spaces. */
   moves: string
@@ -37,15 +37,21 @@ export interface OpeningSource {
   lines: LineSource[]
 }
 
-export interface Line extends Omit<LineSource, 'moves' | 'group'> {
+/** How often a line is met: the headings of an opening page. */
+export type Tier = 'Common' | 'Occasional' | 'Rare'
+
+export interface Line extends Omit<LineSource, 'moves'> {
   openingId: string
   side: Side
-  group: string
+  /** Estimated percentage of games, from frequency.json. */
+  frequency: number
+  tier: Tier
   moves: string[]
   /** Position before each move, plus the final one. Length is moves.length + 1. */
   fens: string[]
 }
 
 export interface Opening extends Omit<OpeningSource, 'lines'> {
+  /** Most common first. */
   lines: Line[]
 }
