@@ -50,8 +50,8 @@ It is a personal tool. No accounts, payments or social features.
 
 ### 5.1 Content
 
-- 18 openings, 156 lines. Depth comes before breadth: openings are built out one at a
-  time until every reply common in club games is covered (Italian first, 44 lines).
+- 18 openings, 202 lines. Depth comes before breadth: openings are built out one at a
+  time until every reply common in club games is covered (done so far: Italian, Ruy Lopez).
   Order and method: [ADDING_LINES.md](ADDING_LINES.md).
   - **White:** Italian, Ruy Lopez, Scotch, Queen's Gambit, London, Catalan,
     English.

@@ -9,8 +9,8 @@ together. One opening is done at a time, in the order below.
 | Opening | Status |
 | --- | --- |
 | Italian | done: 44 lines |
-| Ruy Lopez | next |
-| Scotch | |
+| Ruy Lopez | done: 55 lines |
+| Scotch | next |
 | London | |
 | Queen's Gambit | |
 | 1...e5 (Black) | |
