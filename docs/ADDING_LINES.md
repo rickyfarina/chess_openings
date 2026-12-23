@@ -16,8 +16,8 @@ together. One opening is done at a time, in the order below.
 | 1...e5 (Black) | done: 220 lines |
 | Caro-Kann | done: 289 lines |
 | French | done: 281 lines |
-| Najdorf | next |
-| Scandinavian | |
+| Najdorf | done: 398 lines |
+| Scandinavian | next |
 | Slav | |
 | Queen's Gambit Declined | |
 | Nimzo-Indian | |
