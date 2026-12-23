@@ -8,8 +8,8 @@ together. One opening is done at a time, in the order below.
 
 | Opening | Status |
 | --- | --- |
-| Italian | done: 44 lines |
-| Ruy Lopez | done: 55 lines |
+| Italian | done: 66 lines |
+| Ruy Lopez | done: 67 lines |
 | Scotch | next |
 | London | |
 | Queen's Gambit | |
@@ -42,11 +42,21 @@ together. One opening is done at a time, in the order below.
 5. Plans are short and written from the final position. No other prose: no move notes,
    summaries or introductions. Add a `moment` only for a real trap, and never state
    something in it that hasn't been checked.
-6. `npm run frequency -- <opening>` works out how often each line is met. The site uses
+6. Punish mistakes. This matters as much as the theory: most opponents leave it early and
+   badly. `npm run explore -- mistakes <opening>` lists the bad moves club players really
+   make from positions the lines reach, what each costs, and Stockfish's answer. Write a
+   line for each one a player could plausibly make, extended with `walk` until the
+   advantage is clear and settled. Set `mistake` to the bad move (such as `4...Na5`), put
+   the reasons it works in `yourPlans` (one or two short points) and leave `theirPlans`
+   empty. Lines already written that answer a mistake get `mistake` too. `verify` checks
+   that the move really is a mistake, that your answers keep the advantage, and that you
+   end at least 1.2 pawns up. If a line fails that, it is not a punishment: list it as
+   an ordinary line.
+7. `npm run frequency -- <opening>` works out how often each line is met. The site uses
    it to order the lines and list them under Common (3% of games or more), Occasional
    (1-3%) and Rare. The tests fail for a line without a figure. Run it again whenever
    lines are added or their moves change.
-7. Check, and fix whatever is flagged:
+8. Check, and fix whatever is flagged:
 
    ```bash
    npm test && npm run build
@@ -56,6 +66,6 @@ together. One opening is done at a time, in the order below.
    ```
 
    An opening is done when `verify` reports 0 problems and `gaps` lists nothing at 1% or
-   more (for openings with under 100 sample games, use judgement).
-8. Update the queue above and the line count in `README.md`, commit, push to `main`, and
+   more, and every plausible move from `mistakes` is covered (for openings with under 100 sample games, use judgement).
+9. Update the queue above and the line count in `README.md`, commit, push to `main`, and
    check that the published site has the new lines.

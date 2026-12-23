@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { allLines, findLine, findOpening } from './data'
+import { allLines, findLine, findOpening, slugOf } from './data'
 import { getProgress } from './lib/progress'
 import { isDue } from './lib/schedule'
 import { DrillSession } from './screens/DrillSession'
@@ -48,7 +48,7 @@ function Screen({ route }: { route: string }) {
       return shuffle(allLines.filter((l) => isDue(progress[l.id], Date.now())))
     }
     if (page === 'mixed' && opening) {
-      return shuffle(part ? opening.lines.filter((l) => l.tier.toLowerCase() === part) : opening.lines)
+      return shuffle(part ? opening.lines.filter((l) => slugOf(l.tier) === part) : opening.lines)
     }
     return line ? [line] : []
   })

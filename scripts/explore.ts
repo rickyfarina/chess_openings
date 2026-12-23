@@ -3,6 +3,9 @@
  *
  *   npm run explore -- gaps italian
  *     Replies met in club games that no line of the opening covers yet.
+ *   npm run explore -- mistakes italian
+ *     Bad moves opponents made in club games from positions the lines reach: how often,
+ *     what they cost, and Stockfish's answer. "covered" means a line already plays it.
  *   npm run explore -- tree white 1 e4 e5 Nf3 Nc6 Bc4
  *     What club players and masters play in one position, with an engine verdict.
  *   npm run explore -- walk white 22 e4 e5 Nf3 Nc6 Bc4 Nd4
@@ -69,6 +72,34 @@ if (command === 'gaps') {
   const limit = Math.max(2, faced * 0.005)
   ;[...missing.values()].filter((m) => m.count >= limit).sort((a, b) => b.count - a.count)
     .forEach((m) => console.log(`${((100 * m.count) / faced).toFixed(1)}% (${m.count}) ${m.path}`))
+} else if (command === 'mistakes') {
+  const { lines } = findOpening(args[0])!
+  const covered = new Set(lines.flatMap((l) => l.fens.map(positionKey)))
+  const spots = new Map<string, { fen: string; path: string }>()
+  for (const l of lines) {
+    l.moves.forEach((_, ply) => {
+      const key = positionKey(l.fens[ply])
+      if (!isYourPly(l, ply) && !spots.has(key)) spots.set(key, { fen: l.fens[ply], path: l.moves.slice(0, ply).join(' ') })
+    })
+  }
+  const tries = [...spots.values()].flatMap(({ fen, path }) => {
+    const replies = clubReplies(fen)
+    const sample = replies.reduce((n, [, c]) => n + c, 0)
+    return replies.map(([san, count]) => {
+      const chess = new Chess(fen)
+      chess.move(san)
+      return { fen, path, san, count, sample, after: chess.fen() }
+    })
+  })
+  const verdicts = await evaluateAll(tries.flatMap((t) => [t.fen, t.after]), 400)
+  const sign = lines[0].side === 'white' ? 1 : -1
+  tries
+    .map((t) => ({ ...t, was: sign * verdicts.get(t.fen)!.score, now: sign * verdicts.get(t.after)!.score }))
+    .filter((t) => t.now >= 120 && t.now - t.was >= 70)
+    .sort((a, b) => b.count - a.count || b.now - a.now)
+    .forEach((t) => console.log(
+      `${t.count}/${t.sample} ${t.path} [${t.san}] ${t.was} -> ${t.now}: ${verdicts.get(t.after)!.best}${covered.has(positionKey(t.after)) ? ' (covered)' : ''}`,
+    ))
 } else {
   const [side, length, ...rest] = args
   for (const start of rest.join(' ').split(',')) {

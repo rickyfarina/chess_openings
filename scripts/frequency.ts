@@ -7,12 +7,13 @@
  *
  * The figure is the percentage of games, among those that reach the opening and in
  * which you play the line's moves, where the opponent's moves lead into the line as
- * far as the point where no other line shares it. Each opponent move counts by its share in
+ * far as the point where no other line shares it (for a punished mistake, at least as
+ * far as the mistake; other lines ignore those that punish mistakes). Each opponent move counts by its share in
  * club games, topped up with master games where the club sample is small.
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { Chess } from 'chess.js'
-import { isYourPly, openings, type Opening } from '../src/data'
+import { isYourPly, moveLabel, openings, type Opening } from '../src/data'
 import { askMasters, clubGames, finish, positionKey } from './shared'
 
 const FILE = 'src/data/frequency.json'
@@ -53,7 +54,8 @@ async function frequencies({ lines }: Opening): Promise<[string, number][]> {
   const start = Math.min(...lines.map((l) => shared(l.moves, lines[0].moves)))
   const result: [string, number][] = []
   for (const line of lines) {
-    const own = Math.max(...lines.filter((l) => l !== line).map((l) => shared(l.moves, line.moves))) + 1
+    const mistake = line.moves.findIndex((m, i) => moveLabel(i, m) === line.mistake) + 1
+    const own = Math.max(mistake, ...lines.filter((l) => l !== line && (line.mistake || !l.mistake)).map((l) => shared(l.moves, line.moves))) + 1
     let chance = 1
     for (let ply = start; ply < own; ply++) {
       if (!isYourPly(line, ply)) chance *= await share(line.fens[ply], line.moves[ply])

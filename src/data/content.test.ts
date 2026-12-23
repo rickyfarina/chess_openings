@@ -21,9 +21,17 @@ describe('opening content', () => {
       // Written exactly as chess.js would write it, including checks.
       expect(played.move(san).san).toBe(san)
     })
-    expect(line.moves.length).toBeGreaterThanOrEqual(18)
-    expect(line.yourPlans.length).toBeGreaterThanOrEqual(2)
-    expect(line.theirPlans.length).toBeGreaterThanOrEqual(2)
+    if (line.mistake) {
+      const ply = line.moves.findIndex((m, i) => moveLabel(i, m) === line.mistake)
+      expect(ply, line.mistake).toBeGreaterThanOrEqual(0)
+      expect(isYourPly(line, ply)).toBe(false)
+      expect(line.moves.length - ply).toBeGreaterThanOrEqual(6)
+      expect(line.yourPlans.length).toBeGreaterThanOrEqual(1)
+    } else {
+      expect(line.moves.length).toBeGreaterThanOrEqual(18)
+      expect(line.yourPlans.length).toBeGreaterThanOrEqual(2)
+      expect(line.theirPlans.length).toBeGreaterThanOrEqual(2)
+    }
 
     const final = new Chess(line.fens.at(-1)!)
     const yours = line.side === 'white' ? 'w' : 'b'
@@ -33,13 +41,15 @@ describe('opening content', () => {
     }
   })
 
-  it('orders lines from most to least common', () => {
+  it('lists punished mistakes first, then lines from most to least common', () => {
     // A line without a figure means `npm run frequency` has not been run for it.
     for (const l of allLines) expect(l.frequency, l.id).toBeGreaterThan(0)
     for (const o of openings) {
-      const figures = o.lines.map((l) => l.frequency)
-      expect(figures).toEqual([...figures].sort((a, b) => b - a))
-      expect(['Common', 'Occasional', 'Rare'].filter((t) => tiersOf(o).includes(t as never))).toEqual(tiersOf(o))
+      for (const mistakes of [true, false]) {
+        const figures = o.lines.filter((l) => !!l.mistake === mistakes).map((l) => l.frequency)
+        expect(figures).toEqual([...figures].sort((a, b) => b - a))
+      }
+      expect(['Punish mistakes', 'Common', 'Occasional', 'Rare'].filter((t) => tiersOf(o).includes(t as never))).toEqual(tiersOf(o))
     }
   })
 

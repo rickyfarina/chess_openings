@@ -8,7 +8,8 @@
  * A line passes when every move has been played from that position in a master
  * game (or, where master games run out, is close to Stockfish's first choice),
  * none of your moves gives up much, the final position is playable, each critical
- * moment does what it claims, and each plan arrow is a sound move.
+ * moment does what it claims, each punished mistake really costs the opponent and is
+ * answered well, and each plan arrow is a sound move.
  * Exits with an error if anything is flagged that isn't listed in ACCEPTED.
  */
 import { Chess } from 'chess.js'
@@ -89,6 +90,7 @@ for (const { line, ply } of engineOnly) {
   const mover = ply % 2 ? 'black' : 'white'
   const lost = score(line.fens[ply], mover) - score(line.fens[ply + 1], mover)
   // Opponents may err, so they get more room than you do.
+  if (moveLabel(ply, line.moves[ply]) === line.mistake) continue
   const winning = score(line.fens[ply + 1], line.side) >= 150
   if (isYourPly(line, ply) ? lost > 40 && !winning : lost > 150) {
     flag(`${line.id} ${moveLabel(ply, line.moves[ply])} not in masters`, `and loses ${lost}`)
@@ -107,6 +109,18 @@ for (const line of lines) {
     }
   })
   const final = score(line.fens.at(-1)!, line.side)
+  if (line.mistake) {
+    const ply = line.moves.findIndex((m, i) => moveLabel(i, m) === line.mistake)
+    const [was, now] = [score(line.fens[ply], line.side), score(line.fens[ply + 1], line.side)]
+    if (now - was < 60 || now < 110) flag(`${line.id} ${line.mistake} is not much of a mistake`, `${was} -> ${now}`)
+    if (final < 120) flag(`${line.id} does not punish enough`, String(final))
+    line.moves.forEach((san, i) => {
+      if (i <= ply || !isYourPly(line, i)) return
+      const lost = score(line.fens[i], line.side) - score(line.fens[i + 1], line.side)
+      // Above +3 the engine's figures swing too much to mean anything.
+      if (lost > 80 && score(line.fens[i + 1], line.side) < 300) flag(`${line.id} ${moveLabel(i, san)} lets the opponent off`, `loses ${lost}, better ${verdicts.get(line.fens[i])!.best}`)
+    })
+  }
   if (final < -75) flag(`${line.id} ends badly`, String(final))
   if (process.env.SHOW) console.log(`  ${line.id} ${final}`)
 }

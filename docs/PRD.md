@@ -50,7 +50,7 @@ It is a personal tool. No accounts, payments or social features.
 
 ### 5.1 Content
 
-- 18 openings, 202 lines. Depth comes before breadth: openings are built out one at a
+- 18 openings, 236 lines. Depth comes before breadth: openings are built out one at a
   time until every reply common in club games is covered (done so far: Italian, Ruy Lopez).
   Order and method: [ADDING_LINES.md](ADDING_LINES.md).
   - **White:** Italian, Ruy Lopez, Scotch, Queen's Gambit, London, Catalan,
@@ -60,7 +60,8 @@ It is a personal tool. No accounts, payments or social features.
   - **Black against 1.d4:** Queen's Gambit Declined, Slav, Nimzo-Indian, King's
     Indian, Grünfeld.
 - An opening's lines run from most to least common under three headings, Common,
-  Occasional and Rare, each with its own mixed drill. Built-out openings also show each
+  Occasional and Rare, each with its own mixed drill. Above them, Punish
+  mistakes lists lines that refute bad moves club players really make. Built-out openings also show each
   line's variation.
 - Each line ends with short plans for both sides, and where useful has one critical moment: a
   mistake to avoid, a mistake to punish, or a tactic worth knowing.

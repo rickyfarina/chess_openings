@@ -22,7 +22,10 @@ export interface LineSource {
   group?: string
   /** Every move from move 1, separated by spaces. */
   moves: string
+  /** The opponent's bad move this line punishes, e.g. "4...Na5". */
+  mistake?: string
   yourPlans: string[]
+  /** Empty when the line punishes a mistake. */
   theirPlans: string[]
   /** Arrows on the final position, e.g. "d3d4". */
   arrows: string[]
@@ -37,8 +40,8 @@ export interface OpeningSource {
   lines: LineSource[]
 }
 
-/** How often a line is met: the headings of an opening page. */
-export type Tier = 'Common' | 'Occasional' | 'Rare'
+/** The headings of an opening page: punished mistakes, then the rest by how often they are met. */
+export type Tier = 'Punish mistakes' | 'Common' | 'Occasional' | 'Rare'
 
 export interface Line extends Omit<LineSource, 'moves'> {
   openingId: string
@@ -52,6 +55,6 @@ export interface Line extends Omit<LineSource, 'moves'> {
 }
 
 export interface Opening extends Omit<OpeningSource, 'lines'> {
-  /** Most common first. */
+  /** Punished mistakes first, then the rest; most common first in each. */
   lines: Line[]
 }

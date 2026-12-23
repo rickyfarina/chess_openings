@@ -31,13 +31,15 @@ export function Plans({ line }: { line: Line }) {
   return (
     <section className="plans">
       <div>
-        <h2>Your plans</h2>
+        <h2>{line.theirPlans.length === 0 ? 'Why it wins' : 'Your plans'}</h2>
         <ul>{line.yourPlans.map((plan) => <li key={plan}>{plan}</li>)}</ul>
       </div>
-      <div>
-        <h2>Their plans</h2>
-        <ul>{line.theirPlans.map((plan) => <li key={plan}>{plan}</li>)}</ul>
-      </div>
+      {line.theirPlans.length > 0 && (
+        <div>
+          <h2>Their plans</h2>
+          <ul>{line.theirPlans.map((plan) => <li key={plan}>{plan}</li>)}</ul>
+        </div>
+      )}
     </section>
   )
 }

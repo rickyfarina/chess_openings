@@ -28,9 +28,10 @@ const sources: OpeningSource[] = [
   queensGambitDeclined, slav, nimzoIndian, kingsIndian, grunfeld,
 ]
 
-const tierOf = (percent: number): Tier => (percent >= 3 ? 'Common' : percent >= 1 ? 'Occasional' : 'Rare')
+const tierOf = (percent: number, mistake?: string): Tier =>
+  mistake ? 'Punish mistakes' : percent >= 3 ? 'Common' : percent >= 1 ? 'Occasional' : 'Rare'
 
-/** Turns the authored text into playable lines, most common first. Throws on an illegal move. */
+/** Turns the authored text into playable lines in the order they are listed. Throws on an illegal move. */
 export function buildOpening(source: OpeningSource): Opening {
   return {
     ...source,
@@ -49,9 +50,9 @@ export function buildOpening(source: OpeningSource): Opening {
       const percent = (frequency as Record<string, number>)[line.id] ?? 0
       return {
         ...line, openingId: source.id, side: source.side, moves, fens,
-        frequency: percent, tier: tierOf(percent),
+        frequency: percent, tier: tierOf(percent, line.mistake),
       }
-    }).sort((a, b) => b.frequency - a.frequency),
+    }).sort((a, b) => Number(!!b.mistake) - Number(!!a.mistake) || b.frequency - a.frequency),
   }
 }
 
@@ -69,6 +70,8 @@ export const openings: Opening[] = sources.map(buildOpening)
 export const allLines: Line[] = openings.flatMap((o) => o.lines)
 
 export const findOpening = (id: string) => openings.find((o) => o.id === id)
+/** How a heading appears in an address, e.g. "punish". */
+export const slugOf = (tier: Tier) => tier.split(' ')[0].toLowerCase()
 /** The headings an opening's lines are listed under, in order. */
 export const tiersOf = (opening: Opening) => [...new Set(opening.lines.map((l) => l.tier))]
 

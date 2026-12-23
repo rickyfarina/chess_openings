@@ -1,4 +1,4 @@
-import { tiersOf, type Line, type Opening } from '../data'
+import { slugOf, tiersOf, type Line, type Opening } from '../data'
 import { useProgress } from '../lib/progress'
 import { dueLabel, statusOf } from '../lib/schedule'
 
@@ -19,7 +19,7 @@ export function OpeningPage({ opening }: { opening: Opening }) {
             <div className="group-head">
               <h2>{tier}</h2>
               {lines.length > 1 && (
-                <a className="button small" href={`#/mixed/${opening.id}/${tier.toLowerCase()}`}>
+                <a className="button small" href={`#/mixed/${opening.id}/${slugOf(tier)}`}>
                   Drill these {lines.length}<span className="sr-only">: {tier}</span>
                 </a>
               )}
