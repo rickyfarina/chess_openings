@@ -50,7 +50,7 @@ It is a personal tool. No accounts, payments or social features.
 
 ### 5.1 Content
 
-- 18 openings, 324 lines on the site: at most 20 each, the ones that cover most of what is met, plus the five commonest mistakes to punish. 1,991 rarer lines are kept in the data files but hidden. Depth comes before breadth: openings are built out one at a
+- 18 openings, 324 lines on the site: at most 20 each, the ones that cover most of what is met, plus the five commonest mistakes to punish. 2,009 rarer lines are kept in the data files but hidden. Depth comes before breadth: openings are built out one at a
   time until every reply common in club games is covered (done so far: Italian, Ruy Lopez, Scotch, London, Queen's Gambit, 1...e5, Caro-Kann, French, Najdorf, Scandinavian, Slav, Queen's Gambit Declined, Nimzo-Indian, King's Indian, Grünfeld, Pirc).
   Order and method: [ADDING_LINES.md](ADDING_LINES.md).
   - **White:** Italian, Ruy Lopez, Scotch, Queen's Gambit, London, Catalan,

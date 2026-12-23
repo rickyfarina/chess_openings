@@ -8,7 +8,7 @@ that, and leave niche sidelines out. The answers must fit together. One opening 
 
 | Opening | Status |
 | --- | --- |
-| Italian | done: 66 lines |
+| Italian | done: 84 lines |
 | Ruy Lopez | done: 67 lines |
 | Scotch | done: 51 lines |
 | London | done: 84 lines |
@@ -24,8 +24,7 @@ that, and leave niche sidelines out. The answers must fit together. One opening 
 | King's Indian | done: 20 lines |
 | Grünfeld | done: 20 lines |
 | Pirc | done: 22 lines |
-| Italian: add 2...d6 and 2...Nf6 | next (15% and 11% of replies to 2.Nf3, no line for either) |
-| English | |
+| English | next |
 | Catalan | |
 
 The larger counts are from before the limit of 20. The extra lines are still in the data files,
