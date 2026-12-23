@@ -1,7 +1,7 @@
 # Chess Openings Trainer
 
 Learn chess openings, drill them from memory, and see the plans that follow.
-18 openings, 311 lines on the site, at most 20 each. Another 1,987 rarer ones stay in the data files, hidden. They are being built out in depth one at a time:
+18 openings, 324 lines on the site, at most 20 each. Another 1,991 rarer ones stay in the data files, hidden. They are being built out in depth one at a time:
 see [docs/ADDING_LINES.md](docs/ADDING_LINES.md). Works on phone and laptop, and
 offline after the first visit.
 
@@ -56,5 +56,9 @@ npm install --no-save stockfish
 ```bash
 npm run verify -- italian
 ```
+
+How often club players choose each move comes from the Lichess opening explorer. Asking
+it needs a free Lichess API token with no permissions, in `LICHESS_TOKEN`. Never commit
+the token. Without one, the tools fall back to a sample of about 8,700 games.
 
 Keep the `id` of a line once you have drilled it. Progress is saved under that name.

@@ -2,10 +2,10 @@
  * Helps decide which lines to add.
  *
  *   npm run explore -- gaps italian
- *     Replies met in club games that no line of the opening covers yet.
+ *     Replies club players choose that no line on the site covers yet.
  *   npm run explore -- mistakes italian
- *     Bad moves opponents made in club games from positions the lines reach: how often,
- *     what they cost, and Stockfish's answer. "covered" means a line already plays it.
+ *     Bad moves club players make in positions the lines reach: how often you will meet
+ *     them, what they cost, and Stockfish's answer. "covered" means a line plays it.
  *   npm run explore -- tree white 1 e4 e5 Nf3 Nc6 Bc4
  *     What club players and masters play in one position, with an engine verdict.
  *   npm run explore -- walk white 22 e4 e5 Nf3 Nc6 Bc4 Nd4
@@ -16,89 +16,90 @@
  */
 import { Chess } from 'chess.js'
 import { findOpening, isYourPly } from '../src/data'
-import { askMasters, clubGames, evaluateAll, finish, positionKey } from './shared'
+import { askClub, askMasters, evaluateAll, finish, positionKey } from './shared'
 
 const [command, ...args] = process.argv.slice(2)
-const games = (await clubGames()).map((moves) => {
-  const chess = new Chess()
-  const keys = [positionKey(chess.fen())]
-  for (const san of moves) {
-    try {
-      chess.move(san)
-    } catch {
-      break
-    }
-    keys.push(positionKey(chess.fen()))
-  }
-  return { moves, keys }
-})
-
-/** Club replies from a position, most common first. */
-function clubReplies(fen: string): [string, number][] {
-  const key = positionKey(fen)
-  const counts = new Map<string, number>()
-  for (const g of games) {
-    const i = g.keys.indexOf(key)
-    if (i >= 0 && g.moves[i]) counts.set(g.moves[i], (counts.get(g.moves[i]) ?? 0) + 1)
-  }
-  return [...counts].sort((a, b) => b[1] - a[1])
-}
 const show = (list: [string, number][], n = 6) => list.slice(0, n).map(([m, c]) => `${m}:${c}`).join(' ')
+const percent = (chance: number) => `${(100 * chance).toPrecision(2)}%`
+const after = (fen: string, san: string) => {
+  const chess = new Chess(fen)
+  chess.move(san)
+  return chess.fen()
+}
 
-if (command === 'gaps') {
-  const opening = findOpening(args[0])!
-  const { lines } = opening
+interface Spot {
+  fen: string
+  path: string[]
+  /** How often you get here if you always follow the most common line that applies. */
+  chance: number
+}
+
+/** Follows the opening's lines against everything club players do. */
+async function meet(id: string) {
+  const { everyLine, lines, side } = findOpening(id)!
   let start = 0
   while (lines.every((l) => l.fens[start + 1] === lines[0].fens[start + 1])) start++
-  const startKey = positionKey(lines[0].fens[start])
-  const covered = new Set(lines.flatMap((l) => l.fens.map(positionKey)))
-  const missing = new Map<string, { count: number; path: string }>()
-  let faced = 0
-  let known = 0
-  for (const g of games) {
-    let i = g.keys.indexOf(startKey)
-    if (i < 0) continue
-    faced++
-    while (i + 1 < g.keys.length && covered.has(g.keys[i + 1])) i++
-    if (i + 1 >= g.keys.length || isYourPly(lines[0], i)) {
-      known++
-      continue
+  const answers = new Map<string, string>()
+  const covered = new Set<string>()
+  for (const line of [...lines].sort((a, b) => b.frequency - a.frequency)) {
+    line.fens.forEach((fen, ply) => {
+      covered.add(positionKey(fen))
+      if (line.moves[ply] && isYourPly(line, ply) && !answers.has(positionKey(fen))) {
+        answers.set(positionKey(fen), line.moves[ply])
+      }
+    })
+  }
+  const punished = new Set(everyLine.flatMap((l) => l.fens.map(positionKey)))
+  const replies: (Spot & { san: string; share: number; next: string; covered: boolean })[] = []
+  /** The chance of still being in the lines after each of your moves. */
+  const known: number[] = []
+  let spots: Spot[] = [{ fen: lines[0].fens[start], path: lines[0].moves.slice(0, start), chance: 1 }]
+  while (spots.length) {
+    const found = new Map<string, Spot>()
+    const add = (fen: string, path: string[], chance: number) => {
+      const same = found.get(positionKey(fen))
+      if (same) same.chance += chance
+      else found.set(positionKey(fen), { fen, path, chance })
     }
-    const entry = missing.get(g.keys[i + 1]) ?? { count: 0, path: `${g.moves.slice(0, i).join(' ')} [${g.moves[i]}]` }
-    entry.count++
-    missing.set(g.keys[i + 1], entry)
+    for (const { fen, path, chance } of spots) {
+      if ((path.length % 2 === 0) === (side === 'white')) {
+        const answer = answers.get(positionKey(fen))
+        const move = Math.floor(path.length / 2) + 1
+        known[move] = (known[move] ?? 0) + chance
+        if (answer) add(after(fen, answer), [...path, answer], chance)
+      } else if (chance > 0.002) {
+        const { games, moves } = await askClub(fen)
+        for (const [san, count] of moves) {
+          const next = after(fen, san)
+          const share = count / games
+          const isCovered = covered.has(positionKey(next))
+          replies.push({ fen, path, chance, san, share, next, covered: isCovered || punished.has(positionKey(next)) })
+          if (isCovered) add(next, [...path, san], chance * share)
+        }
+      }
+    }
+    spots = [...found.values()]
   }
-  console.log(`${faced} club games reach it. In ${known} (${Math.round((100 * known) / faced)}%) the opponent never leaves the covered moves before you do.`)
-  const limit = Math.max(2, faced * 0.005)
-  ;[...missing.values()].filter((m) => m.count >= limit).sort((a, b) => b.count - a.count)
-    .forEach((m) => console.log(`${((100 * m.count) / faced).toFixed(1)}% (${m.count}) ${m.path}`))
+  return { replies, known, side }
+}
+
+if (command === 'gaps') {
+  const { replies, known } = await meet(args[0])
+  console.log(`Still in the lines when it is your turn: ${known.map((k, move) => `move ${move} ${Math.round(100 * k)}%`).filter(Boolean).join(', ')}`)
+  replies.filter((r) => !r.covered && r.chance * r.share >= 0.005)
+    .sort((a, b) => b.chance * b.share - a.chance * a.share)
+    .forEach((r) => console.log(`${percent(r.chance * r.share)} ${r.path.join(' ')} [${r.san}]`))
 } else if (command === 'mistakes') {
-  const { lines } = findOpening(args[0])!
-  const covered = new Set(lines.flatMap((l) => l.fens.map(positionKey)))
-  const spots = new Map<string, { fen: string; path: string }>()
-  for (const l of lines) {
-    l.moves.forEach((_, ply) => {
-      const key = positionKey(l.fens[ply])
-      if (!isYourPly(l, ply) && !spots.has(key)) spots.set(key, { fen: l.fens[ply], path: l.moves.slice(0, ply).join(' ') })
-    })
-  }
-  const tries = [...spots.values()].flatMap(({ fen, path }) => {
-    const replies = clubReplies(fen)
-    const sample = replies.reduce((n, [, c]) => n + c, 0)
-    return replies.map(([san, count]) => {
-      const chess = new Chess(fen)
-      chess.move(san)
-      return { fen, path, san, count, sample, after: chess.fen() }
-    })
-  })
-  const verdicts = await evaluateAll(tries.flatMap((t) => [t.fen, t.after]), 400)
-  const sign = lines[0].side === 'white' ? 1 : -1
+  const { replies, side } = await meet(args[0])
+  const tries = replies.filter((r) => r.chance * r.share >= 0.001 && r.share >= 0.01)
+  const verdicts = await evaluateAll(tries.flatMap((t) => [t.fen, t.next]), 400)
+  const sign = side === 'white' ? 1 : -1
   tries
-    .map((t) => ({ ...t, was: sign * verdicts.get(t.fen)!.score, now: sign * verdicts.get(t.after)!.score }))
-    .filter((t) => t.now >= 120 && t.now - t.was >= 70)
-    .sort((a, b) => b.count - a.count || b.now - a.now)
+    .map((t) => ({ ...t, was: sign * verdicts.get(t.fen)!.score, now: sign * verdicts.get(t.next)!.score }))
+    .filter((t) => t.now >= 110 && t.now - t.was >= 60)
+    .sort((a, b) => b.chance * b.share - a.chance * a.share)
     .forEach((t) => console.log(
-      `${t.count}/${t.sample} ${t.path} [${t.san}] ${t.was} -> ${t.now}: ${verdicts.get(t.after)!.best}${covered.has(positionKey(t.after)) ? ' (covered)' : ''}`,
+      `${percent(t.chance * t.share)} (${percent(t.share)} of replies) ${t.path.join(' ')} [${t.san}] ${t.was} -> ${t.now}: ${verdicts.get(t.next)!.best}${t.covered ? ' (covered)' : ''}`,
     ))
 } else {
   const [side, length, ...rest] = args
@@ -109,13 +110,12 @@ if (command === 'gaps') {
     if (command === 'tree') {
       const m = await askMasters(chess.fen())
       const v = (await evaluateAll([chess.fen()], 700)).get(chess.fen())!
-      console.log(`club ${show(clubReplies(chess.fen()), 12)}\nmasters ${show(m.moves, 12)}\nengine ${v.score} ${v.best}`)
+      console.log(`club ${show((await askClub(chess.fen())).moves, 12)}\nmasters ${show(m.moves, 12)}\nengine ${v.score} ${v.best}`)
     } else {
       const steps: string[] = []
       while (chess.history().length < Number(length)) {
         const m = await askMasters(chess.fen())
-        const club = clubReplies(chess.fen())
-        const sample = club.reduce((n, [, c]) => n + c, 0)
+        const { moves: club, games: sample } = await askClub(chess.fen())
         const yours = (chess.turn() === 'w') === (side === 'white')
         const inMasters = m.moves.find(([san]) => san === club[0]?.[0])?.[1] ?? 0
         const top = m.moves[0]?.[1] >= 5 ? m.moves[0][0] : undefined

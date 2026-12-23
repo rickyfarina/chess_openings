@@ -23,8 +23,8 @@ that, and leave niche sidelines out. The answers must fit together. One opening 
 | Nimzo-Indian | done: 18 lines |
 | King's Indian | done: 20 lines |
 | Grünfeld | done: 20 lines |
-| Pirc | next |
-| English | |
+| Pirc | done: 22 lines |
+| English | next |
 | Catalan | |
 
 The larger counts are from before the limit of 20. The extra lines are still in the data files,
@@ -33,9 +33,11 @@ more, raise `SHOWN_LINES` or `SHOWN_MISTAKES` in `scripts/frequency.ts` and run 
 
 ## Steps
 
-1. `npm install`, then `npm install --no-save stockfish`.
+1. `npm install`, then `npm install --no-save stockfish`. Set `LICHESS_TOKEN` (see the README)
+   to use millions of club games instead of the small sample. Lichess allows about 25
+   questions a minute; answers are kept in `.cache`.
 2. `npm run explore -- gaps <opening>` lists replies nobody has prepared for. Add the
-   standard theory branches the small sample misses. Take the most common ones only.
+   standard theory branches it misses. Take the most common ones only.
 3. `npm run explore -- walk <side> 23 <moves>, <moves>` extends each candidate. It uses
    master games while at least 5 remain and Stockfish after that. Read the result: end a
    line in a settled position, not in the middle of an exchange, and don't use a move

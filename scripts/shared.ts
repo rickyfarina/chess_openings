@@ -20,42 +20,69 @@ const save = (name: string, data: object) => {
 export const positionKey = (fen: string) => fen.split(' ').slice(0, 4).join(' ')
 const wait = (ms: number) => new Promise((done) => setTimeout(done, ms))
 
-// --- Lichess masters database ---
+// --- Lichess opening explorer ---
 
-export interface Masters {
+/** How often each move was played in a position, most common first. */
+export interface Played {
   games: number
   moves: [san: string, games: number][]
 }
-const masters = load<Masters>('masters.json')
 
-export async function askMasters(fen: string): Promise<Masters> {
-  const key = positionKey(fen)
-  for (let attempt = 1; !masters[key]; attempt++) {
-    const url = `https://explorer.lichess.ovh/masters?topGames=0&moves=30&fen=${encodeURIComponent(fen)}`
-    const reply = await fetch(url, { signal: AbortSignal.timeout(15_000) }).catch(() => undefined)
+let asked = 0
+
+async function askExplorer(query: string, token?: string): Promise<Played> {
+  for (let attempt = 1; ; attempt++) {
+    const reply = await fetch(`https://explorer.lichess.ovh/${query}`, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+      signal: AbortSignal.timeout(15_000),
+    }).catch(() => undefined)
     if (reply?.ok) {
       const j = await reply.json()
       const total = (x: { white: number; draws: number; black: number }) => x.white + x.draws + x.black
-      masters[key] = {
+      // Lichess allows about 25 questions a minute with a token.
+      await wait(token ? 2_400 : 60)
+      if (++asked % 25 === 0) saveAnswers()
+      return {
         games: total(j),
         moves: j.moves.map((m: { san: string; white: number; draws: number; black: number }) => [m.san, total(m)]),
       }
-      await wait(60)
-    } else if (attempt === 6) {
-      throw new Error(`Masters database unavailable (${reply?.status ?? 'no reply'})`)
-    } else {
-      await wait(reply?.status === 429 ? 60_000 : 2_000)
     }
+    if (reply?.status === 401) throw new Error('Lichess did not accept LICHESS_TOKEN')
+    if (attempt === 6) throw new Error(`Opening explorer unavailable (${reply?.status ?? 'no reply'})`)
+    await wait(reply?.status === 429 ? 60_000 : 2_000)
   }
-  return masters[key]
 }
 
-// --- Club games: a public sample of Lichess games, average rating 1600-2150 ---
+const masters = load<Played>('masters.json')
+
+export async function askMasters(fen: string): Promise<Played> {
+  return (masters[positionKey(fen)] ??= await askExplorer(
+    `masters?topGames=0&moves=30&fen=${encodeURIComponent(fen)}`,
+  ))
+}
+
+/**
+ * Club games: blitz, rapid and classical on Lichess, average rating 1600 to 2200. This
+ * needs a Lichess token in LICHESS_TOKEN (no permissions, never kept in this repository).
+ * Without one, positions not already cached come from a sample of about 8,700 games.
+ */
+const club = load<Played>('club.json')
+
+export async function askClub(fen: string): Promise<Played> {
+  const token = process.env.LICHESS_TOKEN
+  const key = positionKey(fen)
+  if (!club[key] && !token) return (await clubSample()).get(key) ?? { games: 0, moves: [] }
+  return (club[key] ??= await askExplorer(
+    `lichess?ratings=1600,1800,2000&speeds=blitz,rapid,classical&topGames=0&recentGames=0&moves=30&fen=${encodeURIComponent(fen)}`,
+    token,
+  ))
+}
+
 
 const GAMES_URL =
   'https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2024/2024-10-01/chess.csv'
 
-export async function clubGames(): Promise<string[][]> {
+async function clubGames(): Promise<string[][]> {
   const file = '.cache/club-games.json'
   if (!existsSync(file)) {
     const [head, ...rows] = (await (await fetch(GAMES_URL)).text()).trim().split('\n')
@@ -71,6 +98,37 @@ export async function clubGames(): Promise<string[][]> {
     writeFileSync(file, JSON.stringify(games))
   }
   return JSON.parse(readFileSync(file, 'utf8'))
+}
+
+function saveAnswers() {
+  save('masters.json', masters)
+  save('club.json', club)
+}
+
+let sample: Map<string, Played> | undefined
+
+async function clubSample(): Promise<Map<string, Played>> {
+  if (sample) return sample
+  sample = new Map()
+  for (const moves of await clubGames()) {
+    const chess = new Chess()
+    for (const san of moves) {
+      const key = positionKey(chess.fen())
+      try {
+        chess.move(san)
+      } catch {
+        break
+      }
+      const played = sample.get(key) ?? { games: 0, moves: [] }
+      played.games++
+      const move = played.moves.find(([m]) => m === san)
+      if (move) move[1]++
+      else played.moves.push([san, 1])
+      sample.set(key, played)
+    }
+  }
+  for (const played of sample.values()) played.moves.sort((a, b) => b[1] - a[1])
+  return sample
 }
 
 // --- Stockfish ---
@@ -156,7 +214,7 @@ export async function evaluateAll(fens: string[], ms: number): Promise<Map<strin
 
 /** Saves the caches and closes the engines. Call it last. */
 export function finish(code = 0): never {
-  save('masters.json', masters)
+  saveAnswers()
   for (const [ms, known] of evaluations) save(`engine-${ms}.json`, known)
   engines.forEach((engine) => engine.stop())
   process.exit(code)

@@ -11,12 +11,11 @@
  * which you play the line's moves, where the opponent's moves lead into the line as
  * far as the point where no other line shares it (for a punished mistake, at least as
  * far as the mistake; other lines ignore those that punish mistakes). Each opponent move counts by its share in
- * club games, topped up with master games where the club sample is small.
+ * club games, topped up with master games where few club games reach the position.
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { Chess } from 'chess.js'
 import { isYourPly, moveLabel, openings, type Line } from '../src/data'
-import { askMasters, clubGames, finish, positionKey } from './shared'
+import { askClub, askMasters, finish, type Played } from './shared'
 
 const FILE = 'src/data/frequency.json'
 const SHOWN_FILE = 'src/data/shown.json'
@@ -26,29 +25,16 @@ const SHOWN_MISTAKES = 5
 /** How many club games the master database's opinion is worth. */
 const MASTERS_WEIGHT = 10
 
-const replies = new Map<string, Map<string, number>>()
-for (const moves of await clubGames()) {
-  const chess = new Chess()
-  for (const san of moves) {
-    const key = positionKey(chess.fen())
-    try {
-      chess.move(san)
-    } catch {
-      break
-    }
-    const counts = replies.get(key) ?? new Map<string, number>()
-    counts.set(san, (counts.get(san) ?? 0) + 1)
-    replies.set(key, counts)
-  }
-}
+/** Below this chance of being reached, a position isn't worth asking Lichess about. */
+const NEGLIGIBLE = 0.004
 
-async function share(fen: string, san: string): Promise<number> {
-  const club = replies.get(positionKey(fen)) ?? new Map<string, number>()
-  const sample = [...club.values()].reduce((a, b) => a + b, 0)
+/** How often the opponent plays a move, in a position reached with the given chance. */
+async function share(fen: string, san: string, chance: number): Promise<number> {
+  const club = chance < NEGLIGIBLE ? { games: 0, moves: [] } : await askClub(fen)
   const masters = await askMasters(fen)
-  const played = masters.moves.find(([m]) => m === san)?.[1] ?? 0
-  const expert = (played + 0.5) / (masters.games + 5)
-  return ((club.get(san) ?? 0) + MASTERS_WEIGHT * expert) / (sample + MASTERS_WEIGHT)
+  const count = ({ moves }: Played) => moves.find(([m]) => m === san)?.[1] ?? 0
+  const expert = (count(masters) + 0.5) / (masters.games + 5)
+  return (count(club) + MASTERS_WEIGHT * expert) / (club.games + MASTERS_WEIGHT)
 }
 
 async function frequencies(lines: Line[]): Promise<[string, number][]> {
@@ -64,7 +50,7 @@ async function frequencies(lines: Line[]): Promise<[string, number][]> {
     const own = Math.max(mistake, ...lines.filter((l) => l !== line && (line.mistake || !l.mistake)).map((l) => shared(l.moves, line.moves))) + 1
     let chance = 1
     for (let ply = start; ply < own; ply++) {
-      if (!isYourPly(line, ply)) chance *= await share(line.fens[ply], line.moves[ply])
+      if (!isYourPly(line, ply)) chance *= await share(line.fens[ply], line.moves[ply], chance)
     }
     result.push([line.id, Number((100 * chance).toPrecision(2))])
   }
@@ -84,7 +70,7 @@ async function choose(lines: Line[], figures: Map<string, number>): Promise<Line
     let chance = 1
     const list: number[] = []
     for (const [ply, san] of line.moves.entries()) {
-      if (!isYourPly(line, ply)) chance *= await share(line.fens[ply], san)
+      if (!isYourPly(line, ply)) chance *= await share(line.fens[ply], san, chance)
       list.push(chance)
     }
     chances.set(line.id, list)
