@@ -13,13 +13,13 @@ export type Verdict =
   | { type: 'wrong' }
 
 export function judgeMove(line: Line, ply: number, san: string): Verdict {
-  if (line.moves[ply]?.san === san) return { type: 'correct' }
+  if (line.moves[ply] === san) return { type: 'correct' }
 
   const moment = line.moment
   if (
     moment?.kind === 'avoid' &&
     moment.san === san &&
-    moment.at === moveLabel(ply, line.moves[ply].san)
+    moment.at === moveLabel(ply, line.moves[ply])
   ) {
     return { type: 'known-mistake', moment }
   }
@@ -28,7 +28,7 @@ export function judgeMove(line: Line, ply: number, san: string): Verdict {
   const names = (findOpening(line.openingId)?.lines ?? [])
     .filter((other) => other.id !== line.id)
     .filter((other) =>
-      other.fens.some((fen, i) => positionKey(fen) === here && other.moves[i]?.san === san),
+      other.fens.some((fen, i) => positionKey(fen) === here && other.moves[i] === san),
     )
     .map((other) => other.name)
   return names.length ? { type: 'other-line', names } : { type: 'wrong' }

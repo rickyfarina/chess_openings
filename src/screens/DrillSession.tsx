@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Board } from '../components/Board'
-import { Middlegame, MomentCard } from '../components/Middlegame'
+import { MomentCard, Plans } from '../components/Middlegame'
 import { Scoresheet } from '../components/Scoresheet'
 import { findOpening, isYourPly, moveLabel, type Line } from '../data'
 import { judgeMove, moveSquares } from '../lib/drill'
@@ -71,33 +71,29 @@ function Drill({ line, back, hideName, position, onRepeat, onNext }: DrillProps)
   const showAnswer = (title: string) => {
     markMissed()
     setHelp('answer')
-    setFeedback({ tone: 'bad', title, text: expected.note })
+    setFeedback({ tone: 'bad', title })
   }
 
   const onMove = (san: string) => {
     const verdict = judgeMove(line, ply, san)
     if (verdict.type === 'correct') {
-      setFeedback({ tone: 'good', title: moveLabel(ply, san), text: expected.note })
+      setFeedback(undefined)
       setHelp('none')
       setPly(ply + 1)
     } else if (verdict.type === 'other-line') {
       setFeedback({
         tone: 'info',
-        title: `${san} is a good move`,
-        text: `It belongs to ${verdict.names.join(' and ')}. This line goes another way, so try again. This doesn't count as a miss.`,
+        title: `${san} is another line`,
+        text: verdict.names.length <= 3 ? verdict.names.join(', ') : undefined,
       })
     } else if (missed.has(ply)) {
-      showAnswer(`The move is ${expected.san}`)
+      showAnswer(`The move is ${expected}`)
     } else {
       markMissed()
       setFeedback(
         verdict.type === 'known-mistake'
-          ? { tone: 'bad', title: `${san} is a mistake here`, text: verdict.moment.why }
-          : {
-              tone: 'bad',
-              title: `${san} isn't the move in this line`,
-              text: 'Try once more. After that you will see the answer.',
-            },
+          ? { tone: 'bad', title: `${san} is a mistake`, text: verdict.moment.why }
+          : { tone: 'bad', title: `${san} isn't the move` },
       )
     }
   }
@@ -105,10 +101,10 @@ function Drill({ line, back, hideName, position, onRepeat, onNext }: DrillProps)
   const onHint = () => {
     markMissed()
     setHelp('hint')
-    setFeedback({ tone: 'info', title: 'Move the highlighted piece' })
+    setFeedback({ tone: 'info', title: `Piece on ${moveSquares(line.fens[ply], expected).from}` })
   }
 
-  const answer = yourTurn && help !== 'none' ? moveSquares(line.fens[ply], expected.san) : null
+  const answer = yourTurn && help !== 'none' ? moveSquares(line.fens[ply], expected) : null
 
   return (
     <main className="workspace">
@@ -126,7 +122,7 @@ function Drill({ line, back, hideName, position, onRepeat, onNext }: DrillProps)
         <Board
           fen={line.fens[ply]}
           side={line.side}
-          lastMove={ply > 0 ? moveSquares(line.fens[ply - 1], line.moves[ply - 1].san) : undefined}
+          lastMove={ply > 0 ? moveSquares(line.fens[ply - 1], line.moves[ply - 1]) : undefined}
           highlight={help === 'hint' ? answer?.from : undefined}
           arrows={
             done ? line.arrows : help === 'answer' && answer ? [answer.from + answer.to] : []
@@ -159,7 +155,7 @@ function Drill({ line, back, hideName, position, onRepeat, onNext }: DrillProps)
                 type="button"
                 className="button"
                 disabled={!yourTurn || help === 'answer'}
-                onClick={() => showAnswer(`The move is ${expected.san}`)}
+                onClick={() => showAnswer(`The move is ${expected}`)}
               >
                 Show move
               </button>
@@ -172,18 +168,16 @@ function Drill({ line, back, hideName, position, onRepeat, onNext }: DrillProps)
         {done ? (
           <Result line={line} missed={missed} />
         ) : (
-          <div className={`note ${feedback?.tone ?? ''}`} aria-live="polite">
-            {feedback ? (
-              <>
+          <div aria-live="polite">
+            {feedback && (
+              <div className={`note ${feedback.tone}`}>
                 <h2>{feedback.title}</h2>
                 {feedback.text && <p>{feedback.text}</p>}
-              </>
-            ) : (
-              <p>Play your side from memory. Drag a piece, or tap it and then its square.</p>
+              </div>
             )}
           </div>
         )}
-        {done && <Middlegame line={line} />}
+        {done && <Plans line={line} />}
         {done && <MomentCard line={line} />}
         <Scoresheet moves={line.moves.slice(0, ply)} current={ply - 1} missed={missed} />
       </div>
@@ -207,7 +201,7 @@ function Result({ line, missed }: { line: Line; missed: ReadonlySet<number> }) {
         <ul>
           {plies.map((ply) => (
             <li key={ply}>
-              <strong>{moveLabel(ply, line.moves[ply].san)}</strong> {line.moves[ply].note}
+              <strong>{moveLabel(ply, line.moves[ply])}</strong>
             </li>
           ))}
         </ul>

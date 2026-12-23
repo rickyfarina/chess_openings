@@ -1,0 +1,57 @@
+# Building out an opening
+
+The goal is one opening known thoroughly before the next is started: every reply that
+turns up in club games (about 1600-2150 on Lichess) has an answer, and the answers fit
+together. One opening is done at a time, in the order below.
+
+## Queue
+
+| Opening | Status |
+| --- | --- |
+| Italian | done: 44 lines |
+| Ruy Lopez | next |
+| Scotch | |
+| London | |
+| Queen's Gambit | |
+| 1...e5 (Black) | |
+| Caro-Kann | |
+| French | |
+| Najdorf | |
+| Scandinavian | |
+| Slav | |
+| Queen's Gambit Declined | |
+| Nimzo-Indian | |
+| King's Indian | |
+| Grünfeld | |
+| Pirc | |
+| English | |
+| Catalan | |
+
+## Steps
+
+1. `npm install`, then `npm install --no-save stockfish`.
+2. `npm run explore -- gaps <opening>` lists replies nobody has prepared for. Add the
+   standard theory branches the small sample misses.
+3. `npm run explore -- walk <side> 23 <moves>, <moves>` extends each candidate. It uses
+   master games while at least 5 remain and Stockfish after that. Read the result: end a
+   line in a settled position, not in the middle of an exchange, and don't use a move
+   that only one weak game supports.
+4. Write the lines in `src/data/openings/<opening>.ts`. Give every line a `group`, name it
+   by its moves, and keep existing `id`s, since saved progress depends on them. Prefer one
+   answer per position for your side over several.
+5. Plans are short and written from the final position. No other prose: no move notes,
+   summaries or introductions. Add a `moment` only for a real trap, and never state
+   something in it that hasn't been checked.
+6. Check, and fix whatever is flagged:
+
+   ```bash
+   npm test && npm run build
+   npm run verify -- <opening>
+   npm run browser-check -- <opening>
+   npm run explore -- gaps <opening>
+   ```
+
+   An opening is done when `verify` reports 0 problems and `gaps` lists nothing at 1% or
+   more (for openings with under 100 sample games, use judgement).
+7. Update the queue above and the line count in `README.md`, commit, push to `main`, and
+   check that the published site has the new lines.

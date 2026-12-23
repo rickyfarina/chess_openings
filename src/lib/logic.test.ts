@@ -49,7 +49,10 @@ describe('judging a move', () => {
   })
 
   it('recognises a move from a sibling line', () => {
-    expect(judgeMove(quiet, 8, 'd4')).toEqual({ type: 'other-line', names: ['Giuoco Piano, 5.d4'] })
+    expect(judgeMove(quiet, 8, 'd4')).toEqual({
+      type: 'other-line',
+      names: ['5.d4, 7...Bxd2+', '5.d4, 7...Nxe4'],
+    })
   })
 
   it('explains a known mistake', () => {

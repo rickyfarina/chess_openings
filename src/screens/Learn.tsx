@@ -1,9 +1,9 @@
 import { Chess } from 'chess.js'
 import { useEffect, useMemo, useState } from 'react'
 import { Board } from '../components/Board'
-import { Middlegame, MomentCard } from '../components/Middlegame'
+import { MomentCard, Plans } from '../components/Middlegame'
 import { Scoresheet } from '../components/Scoresheet'
-import { findOpening, isYourPly, moveLabel, type Line } from '../data'
+import { findOpening, moveLabel, type Line } from '../data'
 import { moveSquares } from '../lib/drill'
 
 export function Learn({ line }: { line: Line }) {
@@ -14,7 +14,7 @@ export function Learn({ line }: { line: Line }) {
 
   const moment = line.moment
   const momentPly = moment
-    ? line.moves.findIndex((m, i) => moveLabel(i, m.san) === moment.at)
+    ? line.moves.findIndex((m, i) => moveLabel(i, m) === moment.at)
     : -1
   const momentTrack = useMemo(() => {
     if (!moment) return { sans: [], fens: [] }
@@ -41,7 +41,7 @@ export function Learn({ line }: { line: Line }) {
     return () => window.removeEventListener('keydown', onKey)
   })
 
-  const san = at > 0 ? (inMoment ? momentTrack.sans[at - 1] : line.moves[at - 1].san) : null
+  const san = at > 0 ? (inMoment ? momentTrack.sans[at - 1] : line.moves[at - 1]) : null
   const ply = inMoment ? momentPly + at - 1 : at - 1
   const finished = !inMoment && step === last
 
@@ -66,7 +66,7 @@ export function Learn({ line }: { line: Line }) {
             Back
           </button>
           {finished ? (
-            <a className="button primary" href={`#/drill/${line.id}`}>Play it from memory</a>
+            <a className="button primary" href={`#/drill/${line.id}`}>Drill</a>
           ) : (
             <button
               type="button"
@@ -74,39 +74,28 @@ export function Learn({ line }: { line: Line }) {
               disabled={at === last}
               onClick={() => go(at + 1)}
             >
-              {at === 0 && !inMoment ? 'Start' : 'Next move'}
+              Next
             </button>
           )}
         </div>
       </div>
 
       <div className="panel">
-        <div className="note" aria-live="polite">
-          {san ? (
-            <>
-              <h2>{moveLabel(ply, san)}</h2>
-              {!inMoment && (
-                <p>
-                  {line.moves[ply].note ??
-                    (isYourPly(line, ply) ? 'Completes the set-up.' : "Your opponent's move.")}
-                </p>
-              )}
-            </>
-          ) : inMoment ? (
-            <h2>Before {moment?.at}</h2>
-          ) : (
-            <p>{line.summary}</p>
-          )}
-          {inMoment && moment && <p>{moment.why}</p>}
-        </div>
+        <p className="sr-only" aria-live="polite">{san && moveLabel(ply, san)}</p>
+        {inMoment && moment && (
+          <div className="note">
+            <h2>{san ? moveLabel(ply, san) : `Before ${moment.at}`}</h2>
+            <p>{moment.why}</p>
+          </div>
+        )}
 
         {inMoment ? (
           <button type="button" className="button" onClick={() => setAside(null)}>
-            Return to the main line
+            Back to the line
           </button>
         ) : (
           <>
-            {finished && <Middlegame line={line} />}
+            {finished && <Plans line={line} />}
             {(finished || step === momentPly + 1) && (
               <MomentCard line={line} onPlay={() => setAside(1)} />
             )}

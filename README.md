@@ -1,7 +1,8 @@
 # Chess Openings Trainer
 
-Learn chess openings, drill them from memory, and know what to do in the
-middlegame that follows. 18 openings, 121 lines. Works on phone and laptop, and
+Learn chess openings, drill them from memory, and see the plans that follow.
+18 openings, 156 lines. They are being built out in depth one at a time:
+see [docs/ADDING_LINES.md](docs/ADDING_LINES.md). Works on phone and laptop, and
 offline after the first visit.
 
 What it does and why: [docs/PRD.md](docs/PRD.md).
@@ -31,35 +32,29 @@ Then open the address it prints, usually http://localhost:5173.
 
 | Folder | What's in it |
 | --- | --- |
-| `src/data/openings` | The openings: moves, explanations, plans. Files starting `deep-` hold the extra sidelines |
+| `src/data/openings` | The openings, one file each: moves, plans, traps |
 | `src/lib` | Drill rules, review schedule, saved progress |
 | `src/screens` | Home, opening page, Learn, Drill |
-| `src/components` | Board, scoresheet, middlegame panel |
+| `src/components` | Board, scoresheet, plans |
+| `scripts` | Tools for choosing and checking lines |
 
 ## Add or change a line
 
-Lines are plain text: one move per row, then the reason.
-
-```
-Bc4 Puts the bishop on its most active diagonal, facing f7.
-Nf6
-```
-
-Copy an existing line in `src/data/openings`, give it a new `id`, and check it:
+Copy an existing line in `src/data/openings/<opening>.ts`, give it a new `id`, and
+write its moves from move 1, separated by spaces. Then check it:
 
 ```bash
 npm test
 ```
 
-This catches illegal moves and missing explanations. To have Stockfish check that
-the moves are good (about a minute):
+This catches illegal moves. To compare the moves with master games and Stockfish:
 
 ```bash
 npm install --no-save stockfish
 ```
 
 ```bash
-npm run check:engine
+npm run verify -- italian
 ```
 
 Keep the `id` of a line once you have drilled it. Progress is saved under that name.

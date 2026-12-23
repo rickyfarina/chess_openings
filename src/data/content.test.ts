@@ -1,6 +1,6 @@
 import { Chess } from 'chess.js'
 import { describe, expect, it } from 'vitest'
-import { allLines, isYourPly, moveLabel, openings } from './index'
+import { allLines, groupsOf, isYourPly, moveLabel, openings } from './index'
 
 /** Loading ./index already proves that every line is legal: it throws otherwise. */
 describe('opening content', () => {
@@ -17,14 +17,9 @@ describe('opening content', () => {
 
   it.each(allLines.map((l) => [l.id, l] as const))('%s is complete', (_id, line) => {
     const played = new Chess()
-    line.moves.forEach((move, ply) => {
+    line.moves.forEach((san) => {
       // Written exactly as chess.js would write it, including checks.
-      expect(played.move(move.san).san).toBe(move.san)
-      if (isYourPly(line, ply)) {
-        // The last move of a set-up may be explained by the middlegame section.
-        const last = ply >= line.moves.length - 2
-        if (!last && !move.note) missing.push(`${line.id} ${moveLabel(ply, move.san)}`)
-      }
+      expect(played.move(san).san).toBe(san)
     })
     expect(line.moves.length).toBeGreaterThanOrEqual(18)
     expect(line.yourPlans.length).toBeGreaterThanOrEqual(2)
@@ -38,18 +33,20 @@ describe('opening content', () => {
     }
   })
 
-  const missing: string[] = []
-  it('explains every move you have to play', () => {
-    expect(missing).toEqual([])
+  it('lists the lines of each group together', () => {
+    for (const o of openings) {
+      const order = groupsOf(o).flatMap((g) => o.lines.filter((l) => l.group === g))
+      expect(o.lines.map((l) => l.id)).toEqual(order.map((l) => l.id))
+    }
   })
 
   it.each(allLines.filter((l) => l.moment).map((l) => [l.id, l] as const))(
     '%s has a valid critical moment',
     (_id, line) => {
       const { at, san, then, kind } = line.moment!
-      const ply = line.moves.findIndex((m, i) => moveLabel(i, m.san) === at)
+      const ply = line.moves.findIndex((m, i) => moveLabel(i, m) === at)
       expect(ply, at).toBeGreaterThanOrEqual(0)
-      expect(line.moves[ply].san).not.toBe(san)
+      expect(line.moves[ply]).not.toBe(san)
       const chess = new Chess(line.fens[ply])
       for (const move of [san, ...then]) expect(chess.move(move).san).toBe(move)
       if (kind === 'punish') expect(isYourPly(line, ply)).toBe(false)
@@ -58,7 +55,7 @@ describe('opening content', () => {
 
   it('has no line that is just the start of another', () => {
     for (const { lines } of openings) {
-      const played = lines.map((l) => l.moves.map((m) => m.san).join(' '))
+      const played = lines.map((l) => l.moves.join(' '))
       played.forEach((a, i) =>
         played.forEach((b, j) => i !== j && expect(b.startsWith(a)).toBe(false)),
       )

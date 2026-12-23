@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react'
-import type { Move } from '../data'
 
 interface ScoresheetProps {
-  moves: Move[]
+  moves: string[]
   /** Highlighted half-move, if any. */
   current?: number
   /** Half-moves missed during a drill, marked in red pen. */
@@ -33,10 +32,10 @@ export function Scoresheet({ moves, current, missed, onSelect }: ScoresheetProps
       <td>
         {onSelect ? (
           <button type="button" {...marks} onClick={() => onSelect(ply)}>
-            {move.san}
+            {move}
           </button>
         ) : (
-          <span {...marks}>{move.san}</span>
+          <span {...marks}>{move}</span>
         )}
       </td>
     )

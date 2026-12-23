@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { allLines, findLine, findOpening } from './data'
+import { allLines, findLine, findOpening, groupsOf } from './data'
 import { getProgress } from './lib/progress'
 import { isDue } from './lib/schedule'
 import { DrillSession } from './screens/DrillSession'
@@ -37,7 +37,7 @@ export function App() {
 }
 
 function Screen({ route }: { route: string }) {
-  const [page, id = ''] = route.split('/')
+  const [page, id = '', part] = route.split('/')
   const opening = findOpening(id)
   const line = findLine(id)
 
@@ -47,9 +47,9 @@ function Screen({ route }: { route: string }) {
       const progress = getProgress()
       return shuffle(allLines.filter((l) => isDue(progress[l.id], Date.now())))
     }
-    if (page === 'mixed' && opening) return shuffle(opening.lines)
-    if (page === 'mixed-main' && opening) {
-      return shuffle(opening.lines.filter((l) => l.kind === 'main'))
+    if (page === 'mixed' && opening) {
+      const group = part && groupsOf(opening)[Number(part)]
+      return shuffle(group ? opening.lines.filter((l) => l.group === group) : opening.lines)
     }
     return line ? [line] : []
   })
@@ -59,7 +59,7 @@ function Screen({ route }: { route: string }) {
   if (page === 'drill' && line) {
     return <DrillSession queue={queue} back={`#/opening/${line.openingId}`} />
   }
-  if ((page === 'mixed' || page === 'mixed-main') && opening && queue.length) {
+  if (page === 'mixed' && opening && queue.length) {
     return <DrillSession queue={queue} back={`#/opening/${opening.id}`} hideNames />
   }
   if (page === 'review' && queue.length) return <DrillSession queue={queue} back="#/" />

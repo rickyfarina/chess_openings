@@ -1,14 +1,23 @@
 import { Chess } from 'chess.js'
-import type { Line, Move, Opening, OpeningSource } from './types'
-import { italian, ruyLopez, scotch } from './openings/white-e4'
-import { catalan, english, london, queensGambit } from './openings/white-d4'
-import { caroKann, french, najdorf, openGames, pirc, scandinavian } from './openings/black-e4'
-import { grunfeld, kingsIndian, nimzoIndian, queensGambitDeclined, slav } from './openings/black-d4'
-
-import { clubLevel } from './openings/club-level'
-import { deepBlackD4 } from './openings/deep-black-d4'
-import { deepBlackE4 } from './openings/deep-black-e4'
-import { deepWhite } from './openings/deep-white'
+import type { Line, Opening, OpeningSource } from './types'
+import { italian } from './openings/italian'
+import { ruyLopez } from './openings/ruy-lopez'
+import { scotch } from './openings/scotch'
+import { queensGambit } from './openings/queens-gambit'
+import { london } from './openings/london'
+import { catalan } from './openings/catalan'
+import { english } from './openings/english'
+import { openGames } from './openings/open-games'
+import { najdorf } from './openings/najdorf'
+import { caroKann } from './openings/caro-kann'
+import { french } from './openings/french'
+import { scandinavian } from './openings/scandinavian'
+import { pirc } from './openings/pirc'
+import { queensGambitDeclined } from './openings/queens-gambit-declined'
+import { slav } from './openings/slav'
+import { nimzoIndian } from './openings/nimzo-indian'
+import { kingsIndian } from './openings/kings-indian'
+import { grunfeld } from './openings/grunfeld'
 
 export * from './types'
 
@@ -18,37 +27,24 @@ const sources: OpeningSource[] = [
   queensGambitDeclined, slav, nimzoIndian, kingsIndian, grunfeld,
 ]
 
-/** "Bc4 Aims at f7." -> { san: "Bc4", note: "Aims at f7." } */
-export function parseMoves(text: string): Move[] {
-  return text
-    .split('\n')
-    .map((row) => row.trim())
-    .filter(Boolean)
-    .map((row) => {
-      const gap = row.indexOf(' ')
-      return gap < 0 ? { san: row } : { san: row.slice(0, gap), note: row.slice(gap + 1).trim() }
-    })
-}
-
 /** Turns the authored text into playable lines. Throws on an illegal move. */
 export function buildOpening(source: OpeningSource): Opening {
-  const { stem, lines, ...rest } = source
-  const stemMoves = parseMoves(stem)
   return {
-    ...rest,
-    lines: lines.map(({ moves, stemPlies, ...line }): Line => {
-      const all = [...stemMoves.slice(0, stemPlies ?? stemMoves.length), ...parseMoves(moves)]
+    ...source,
+    lines: source.lines.map((line): Line => {
+      const moves = line.moves.split(' ')
       const chess = new Chess()
       const fens = [chess.fen()]
-      for (const [i, move] of all.entries()) {
+      moves.forEach((san, ply) => {
         try {
-          chess.move(move.san)
+          chess.move(san)
         } catch {
-          throw new Error(`${line.id}: ${moveLabel(i, move.san)} is not legal`)
+          throw new Error(`${line.id}: ${moveLabel(ply, san)} is not legal`)
         }
         fens.push(chess.fen())
-      }
-      return { ...line, openingId: source.id, side: source.side, moves: all, fens }
+      })
+      const group = line.group ?? (line.kind === 'main' ? 'Main lines' : 'Sidelines')
+      return { ...line, group, openingId: source.id, side: source.side, moves, fens }
     }),
   }
 }
@@ -63,12 +59,11 @@ export function isYourPly(line: Pick<Line, 'side'>, ply: number): boolean {
   return (ply % 2 === 0) === (line.side === 'white')
 }
 
-const deepLines = { ...deepWhite, ...deepBlackE4, ...deepBlackD4 }
-
-export const openings: Opening[] = sources.map((source) =>
-  buildOpening({ ...source, lines: [...source.lines, ...(clubLevel[source.id] ?? []), ...(deepLines[source.id] ?? [])] }),
-)
+export const openings: Opening[] = sources.map(buildOpening)
 export const allLines: Line[] = openings.flatMap((o) => o.lines)
 
 export const findOpening = (id: string) => openings.find((o) => o.id === id)
+/** The headings an opening's lines are listed under, in order. */
+export const groupsOf = (opening: Opening) => [...new Set(opening.lines.map((l) => l.group))]
+
 export const findLine = (id: string) => allLines.find((l) => l.id === id)

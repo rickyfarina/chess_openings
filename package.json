@@ -8,7 +8,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
-    "check:engine": "vite-node scripts/engine-check.ts"
+    "verify": "vite-node scripts/verify.ts --",
+    "explore": "vite-node scripts/explore.ts --",
+    "browser-check": "vite-node scripts/browser-check.ts --"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

@@ -59,7 +59,6 @@ a { color: inherit; }
 }
 
 .meta { color: var(--muted); font-size: 0.9rem; }
-.lead { font-size: 1.1rem; }
 .row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 
 .back {
@@ -118,8 +117,10 @@ a { color: inherit; }
 .mini-board > div { aspect-ratio: 1; min-width: 0; }
 .mini-board svg { display: block; width: 100%; height: 100%; }
 
-/* One board square per line: it fills in as the line becomes solid. */
-.pips { display: flex; gap: 4px; }
+progress { width: 100%; max-width: 12rem; height: 6px; accent-color: var(--green); }
+.group-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+
+/* Fills in as the line becomes solid. */
 .pip {
   display: inline-block; width: 13px; height: 13px; border-radius: 2px;
   border: 1.5px solid var(--green);
@@ -127,17 +128,14 @@ a { color: inherit; }
 .pip.learning { background: linear-gradient(to top, var(--green) 33%, transparent 33%); }
 .pip.reviewing { background: linear-gradient(to top, var(--green) 66%, transparent 66%); }
 .pip.solid { background: var(--green); }
-.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; color: var(--muted); font-size: 0.9rem; }
-.legend li { display: flex; align-items: center; gap: 0.45rem; }
 
 .lines li {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-  gap: 0.8rem 2rem; padding: 1rem 0; border-top: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 0.8rem; padding: 0.6rem 0; border-top: 1px solid var(--rule);
 }
-.lines li > div:first-child { flex: 1 1 22rem; display: grid; gap: 0.25rem; }
-.ideas { display: grid; gap: 0.5rem; }
-.ideas li, .plans li { padding-left: 1.1rem; position: relative; max-width: 68ch; }
-.ideas li::before, .plans li::before {
+.lines li > div:first-child { flex: 1; min-width: 0; display: grid; gap: 0.25rem; }
+.plans li { padding-left: 1.1rem; position: relative; max-width: 68ch; }
+.plans li::before {
   content: ''; position: absolute; left: 0; top: 0.55em;
   width: 7px; height: 7px; background: var(--green); border-radius: 1px;
 }
@@ -152,13 +150,12 @@ a { color: inherit; }
 .board-column, .panel { min-width: 0; display: grid; gap: 0.9rem; align-content: start; }
 .controls > * { flex: 1; }
 
-.note { padding: 0.9rem 1rem; border-radius: 8px; background: var(--surface); display: grid; gap: 0.35rem; align-content: start; min-height: 6.5rem; }
+.note { padding: 0.9rem 1rem; border-radius: 8px; background: var(--surface); display: grid; gap: 0.35rem; align-content: start; }
 .note.good { background: var(--good-bg); }
 .note.bad { background: var(--bad-bg); }
 .note.info { background: var(--info-bg); }
 .note ul { display: grid; gap: 0.35rem; }
 
-.middlegame { display: grid; gap: 0.6rem; }
 .plans { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
 .plans > div, .plans ul { display: grid; gap: 0.45rem; align-content: start; }
 
@@ -177,7 +174,9 @@ a { color: inherit; }
   display: block; width: 100%; padding: 0.4rem 0.7rem; border: 0; background: none;
   color: var(--pen); font: inherit; font-weight: 600; text-align: left;
 }
-.scoresheet button { cursor: pointer; }
+.scoresheet button { cursor: pointer; color: inherit; }
+.lines .row { flex-wrap: nowrap; gap: 0.4rem; }
+.lines .button { padding-inline: 0.8rem; }
 .scoresheet button:focus-visible { outline-offset: -3px; }
 .scoresheet [aria-current] { background: var(--info-bg); }
 .scoresheet .missed { color: var(--red); text-decoration: underline wavy; text-underline-offset: 3px; }
