@@ -8,8 +8,9 @@ export const nimzoIndian: OpeningSource = {
   lines: [
     {
       id: 'nimzo-rubinstein',
-      name: 'Rubinstein, 4.e3',
+      name: '4.e3 O-O 5.Bd3 d5 6.Nf3 c5',
       kind: 'main',
+      group: '3.Nc3 Bb4',
       moves: 'd4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7 Bd3 e5 Qc2 Re8',
       yourPlans: [
         'Threaten ...e4 to fork the d3 bishop and f3 knight.',
@@ -24,8 +25,9 @@ export const nimzoIndian: OpeningSource = {
     },
     {
       id: 'nimzo-classical',
-      name: 'Classical, 4.Qc2',
+      name: '4.Qc2 O-O 5.a3 Bxc3+',
       kind: 'main',
+      group: '3.Nc3 Bb4',
       moves: 'd4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O a3 Bxc3+ Qxc3 d5 Nf3 dxc4 Qxc4 b6 Bg5 Ba6 Qa4 h6 Bh4 Qd7',
       yourPlans: [
         'Break with ...c5 to open lines before White castles.',
@@ -40,8 +42,9 @@ export const nimzoIndian: OpeningSource = {
     },
     {
       id: 'nimzo-queens-indian',
-      name: "Queen's Indian (against 3.Nf3)",
+      name: '4.g3 Ba6 5.b3 Bb4+',
       kind: 'sideline',
+      group: '3.Nf3 b6',
       moves: 'd4 Nf6 c4 e6 Nf3 b6 g3 Ba6 b3 Bb4+ Bd2 Be7 Bg2 c6 Bc3 d5 Ne5 Nfd7 Nxd7 Nxd7 Nd2 O-O',
       yourPlans: [
         'Put a rook on c8 and prepare ...c5.',
@@ -56,8 +59,9 @@ export const nimzoIndian: OpeningSource = {
     },
     {
       id: 'nimzo-bd2',
-      name: '4.Bd2',
+      name: '4.Bd2 O-O 5.Nf3 b6 6.e3 Bb7',
       kind: 'sideline',
+      group: '3.Nc3 Bb4',
       moves: 'd4 Nf6 c4 e6 Nc3 Bb4 Bd2 O-O Nf3 b6 e3 Bb7 Bd3 d5 cxd5 exd5 O-O Nbd7 Rc1 a6 Ne5 Nxe5',
       yourPlans: [
         'Meet dxe5 with ...Nd7 or ...Ne4.',
@@ -72,8 +76,9 @@ export const nimzoIndian: OpeningSource = {
     },
     {
       id: 'nimzo-f3',
-      name: '4.f3',
+      name: '4.f3 d5 5.a3 Bxc3+',
       kind: 'sideline',
+      group: '3.Nc3 Bb4',
       moves: 'd4 Nf6 c4 e6 Nc3 Bb4 f3 d5 a3 Bxc3+ bxc3 c5 cxd5 Nxd5 dxc5 Qa5 e4 Ne7 Be3 O-O Qb3 Qc7',
       yourPlans: [
         'Regain c5 with ...Nd7 and ...Nxc5.',
@@ -88,8 +93,9 @@ export const nimzoIndian: OpeningSource = {
     },
     {
       id: 'nimzo-samisch',
-      name: 'Sämisch, 4.a3',
+      name: '4.a3 Bxc3+ 5.bxc3 c5 6.e3',
       kind: 'sideline',
+      group: '3.Nc3 Bb4',
       moves: 'd4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Nc6 Bd3 O-O Ne2 b6 e4 Ne8 O-O Ba6',
       yourPlans: [
         'Attack c4 again with ...Na5.',
@@ -104,8 +110,9 @@ export const nimzoIndian: OpeningSource = {
     },
     {
       id: 'nimzo-leningrad',
-      name: 'Leningrad, 4.Bg5',
+      name: '4.Bg5 h6 5.Bh4 c5 6.d5',
       kind: 'sideline',
+      group: '3.Nc3 Bb4',
       moves: 'd4 Nf6 c4 e6 Nc3 Bb4 Bg5 h6 Bh4 c5 d5 d6 e3 Bxc3+ bxc3 e5 Qc2 Qe7 Nf3 Nbd7 Nd2 g5',
       yourPlans: [
         'Put a knight on h5 to trade the g3 bishop.',
@@ -117,6 +124,184 @@ export const nimzoIndian: OpeningSource = {
         'Open the kingside with h4.',
       ],
       arrows: ['e5e4', 'f6h5'],
+    },
+    {
+      id: 'nimzo-bg5',
+      name: '3...Bb4+ 4.Nc3 h6 5.Bxf6',
+      kind: 'sideline',
+      group: '3.Bg5',
+      moves: 'd4 Nf6 c4 e6 Bg5 Bb4+ Nc3 h6 Bxf6 Qxf6 Rc1 c5 dxc5 b6 g3 bxc5 Bg2 Nc6 Nh3 Rb8 Bxc6 dxc6 Qd6 Rb6',
+      yourPlans: [
+        'Threaten ...e5, which leaves the white queen short of squares.',
+        'Offer a queen trade with ...Qd8 or ...Qe7.',
+        'Use the b-file against b2.',
+      ],
+      theirPlans: [
+        'Bring the h3 knight to f4 and d3 to hit c5.',
+        'Castle, then attack the c5 and c6 pawns.',
+      ],
+      arrows: ['e6e5', 'b4c3', 'f6e7'],
+    },
+    {
+      id: 'nimzo-a3',
+      name: '3...d5 4.Nc3 Be7',
+      kind: 'sideline',
+      group: '3.a3',
+      moves: 'd4 Nf6 c4 e6 a3 d5 Nc3 Be7 Nf3 O-O Bf4 b6 e3 c5 dxc5 bxc5 Be2 Bb7 O-O Nbd7 Rc1 dxc4',
+      yourPlans: [
+        'Play ...Nd5 to hit the f4 bishop.',
+        'Use ...Nb6 if White takes on c4 with the bishop.',
+        'Keep the b7 bishop on its long diagonal.',
+      ],
+      theirPlans: [
+        'Take back on c4.',
+        'Put pressure on c5 with Qc2 and rooks on c1 and d1.',
+      ],
+      arrows: ['f6d5', 'd7b6'],
+    },
+    {
+      id: 'nimzo-e3-b6',
+      name: '3...b6 4.Nf3 Bb7 5.Bd3 d5',
+      kind: 'sideline',
+      group: '3.e3',
+      moves: 'd4 Nf6 c4 e6 e3 b6 Nf3 Bb7 Bd3 d5 O-O Bd6 Nc3 O-O b3 Nbd7 Bb2 a6 Rc1 Qe7 Na4 dxc4',
+      yourPlans: [
+        'Break with ...c5 after White takes back on c4.',
+        'Jump into e4 with the knight.',
+        'Put a rook on d8.',
+      ],
+      theirPlans: [
+        'Take back with the b-pawn and push c5.',
+        'Use the b-file and the long diagonal.',
+      ],
+      arrows: ['c7c5', 'f6e4', 'a8d8'],
+    },
+    {
+      id: 'nimzo-nf3-nc3-bg5',
+      name: '4.Nc3 Bb4 5.Bg5 Bb7 6.e3 h6 7.Bh4 g5',
+      kind: 'sideline',
+      group: '3.Nf3 b6',
+      moves: 'd4 Nf6 c4 e6 Nf3 b6 Nc3 Bb4 Bg5 Bb7 e3 h6 Bh4 g5 Bg3 Ne4 Qc2 Bxc3+ bxc3 d6 Bd3 f5 d5 Nd7',
+      yourPlans: [
+        'Play ...Ndc5 to back up the e4 knight.',
+        'Bring the queen to f6 or e7 and castle long.',
+      ],
+      theirPlans: [
+        'Trade on e4 with the bishop.',
+        'Play Nd4 to attack e6 and f5.',
+      ],
+      arrows: ['d7c5', 'd8f6', 'd8e7'],
+    },
+    {
+      id: 'nimzo-nc3-nf3',
+      name: '4.Nf3 b6 5.e3 Bb7 6.Bd3',
+      kind: 'sideline',
+      group: '3.Nc3 Bb4',
+      moves: 'd4 Nf6 c4 e6 Nc3 Bb4 Nf3 b6 e3 Bb7 Bd3 O-O O-O d5 cxd5 exd5 a3 Bd6 b4 a6 Qb3 Qe7 Rb1 Nbd7',
+      yourPlans: [
+        'Play ...b5, then bring a knight to c4 through b6.',
+        'Put a rook on e8 to back up a knight on e4.',
+      ],
+      theirPlans: [
+        'Play a4 to stop your queenside expansion.',
+        'Prepare e4 with Re1.',
+      ],
+      arrows: ['b6b5', 'f8e8', 'f6e4'],
+    },
+    {
+      id: 'nimzo-qc2-nf3',
+      name: '4.Qc2 O-O 5.Nf3 d5',
+      kind: 'sideline',
+      group: '3.Nc3 Bb4',
+      moves: 'd4 Nf6 c4 e6 Nc3 Bb4 Qc2 O-O Nf3 d5 cxd5 exd5 Bg5 h6 Bh4 c5 dxc5 Nbd7 e3 g5 Bg3 Nxc5 Be2 Nfe4',
+      yourPlans: [
+        'Play ...Bf5 to line up against the c2 queen.',
+        "Take on c3 to damage White's pawns.",
+        'Bring a rook to e8.',
+      ],
+      theirPlans: [
+        'Put a knight on d4 to block the d5 pawn.',
+        'Use the long diagonal with Be5.',
+      ],
+      arrows: ['c8f5', 'b4c3', 'f8e8'],
+    },
+    {
+      id: 'nimzo-bd2-a3',
+      name: '4.Bd2 O-O 5.a3 Bxc3',
+      kind: 'sideline',
+      group: '3.Nc3 Bb4',
+      moves: 'd4 Nf6 c4 e6 Nc3 Bb4 Bd2 O-O a3 Bxc3 Bxc3 Ne4 Rc1 d6 Nf3 Nxc3 Rxc3 Nd7 Qc2 e5 g3 Re8 dxe5 dxe5',
+      yourPlans: [
+        'Put the knight on c5 and hold it there with ...a5.',
+        'Gain space with ...e4.',
+      ],
+      theirPlans: [
+        'Finish with Bg2 and castle.',
+        'Play Nd2 to stop ...e4.',
+      ],
+      arrows: ['d7c5', 'e5e4', 'a7a5'],
+    },
+    {
+      id: 'nimzo-a3-nf3',
+      name: '4.a3 Bxc3+ 5.bxc3 c5 6.Nf3',
+      kind: 'sideline',
+      group: '3.Nc3 Bb4',
+      moves: 'd4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 Nf3 Nc6 Qc2 d6 e4 e5 d5 Ne7 h3 h6 Be3 O-O Nd2 b6',
+      yourPlans: [
+        'Prepare ...f5 by moving the f6 knight.',
+        'Keep the centre closed, which holds back the white bishops.',
+        'Meet a4 and a5 by keeping a rook on b8.',
+      ],
+      theirPlans: [
+        'Push a4 and a5 to open the queenside.',
+        'Gain kingside space with g4.',
+      ],
+      arrows: ['f6h7', 'a8b8'],
+    },
+    {
+      id: 'nimzo-x-f3-e4',
+      name: '4.f3 d5 5.cxd5 Nxd5 6.e4?',
+      kind: 'sideline',
+      group: '3.Nc3 Bb4',
+      moves: 'd4 Nf6 c4 e6 Nc3 Bb4 f3 d5 cxd5 Nxd5 e4 Nxc3 bxc3 Bxc3+ Bd2 Bxd4 Rc1 Bb6 f4 Nc6 Nf3 Qe7 Bb5 Bd7',
+      mistake: '6.e4',
+      yourPlans: [
+        'You are two pawns up. Castle on either side.',
+        'Hit the centre with ...f5 or ...e5.',
+        'Trade pieces to reach a winning endgame.',
+      ],
+      theirPlans: [],
+      arrows: [],
+    },
+    {
+      id: 'nimzo-x-qa4-d5',
+      name: '4.Qa4 Nc6 5.d5?',
+      kind: 'sideline',
+      group: '3.Nc3 Bb4',
+      moves: 'd4 Nf6 c4 e6 Nc3 Bb4 Qa4 Nc6 d5 exd5 cxd5 Nxd5 Bd2 Nxc3 Bxc3 Bxc3+ bxc3 Qf6 Rc1 b6 e3 Bb7 Nf3 O-O-O',
+      mistake: '5.d5',
+      yourPlans: [
+        'You are two pawns up. Bring the h8 rook to e8.',
+        'Move the king to b8 to guard a7.',
+        'Attack on the kingside with ...g5 and ...h5.',
+      ],
+      theirPlans: [],
+      arrows: [],
+    },
+    {
+      id: 'nimzo-x-bd2-nf3-e4',
+      name: '4.Bd2 O-O 5.Nf3 b6 6.e4?',
+      kind: 'sideline',
+      group: '3.Nc3 Bb4',
+      moves: 'd4 Nf6 c4 e6 Nc3 Bb4 Bd2 O-O Nf3 b6 e4 Bxc3 bxc3 Nxe4 Bd3 Bb7 Be3 f5 Qc2 d6 O-O Nd7 Rae1 Qf6',
+      mistake: '6.e4',
+      yourPlans: [
+        'You are a pawn up with a strong knight on e4.',
+        'Bring a rook to e8 or d8.',
+        'Attack c4 and d4 with ...c5.',
+      ],
+      theirPlans: [],
+      arrows: [],
     },
   ],
 }
