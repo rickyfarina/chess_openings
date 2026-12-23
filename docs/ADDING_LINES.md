@@ -25,7 +25,7 @@ that, and leave niche sidelines out. The answers must fit together. One opening 
 | Grünfeld | done: 20 lines |
 | Pirc | done: 22 lines |
 | English | done: 23 lines |
-| Catalan | next |
+| Catalan | done: 24 lines, including answers to 2...g6, 2...c5, 2...e5 and the rest |
 
 The larger counts are from before the limit of 20. The extra lines are still in the data files,
 hidden from the site. `npm run frequency` picks the 20 and writes `src/data/shown.json`; to show
