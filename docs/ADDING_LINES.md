@@ -13,8 +13,8 @@ together. One opening is done at a time, in the order below.
 | Scotch | done: 51 lines |
 | London | done: 84 lines |
 | Queen's Gambit | done: 161 lines |
-| 1...e5 (Black) | next |
-| Caro-Kann | |
+| 1...e5 (Black) | done: 220 lines |
+| Caro-Kann | next |
 | French | |
 | Najdorf | |
 | Scandinavian | |
