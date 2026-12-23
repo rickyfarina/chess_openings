@@ -24,8 +24,8 @@ that, and leave niche sidelines out. The answers must fit together. One opening 
 | King's Indian | done: 20 lines |
 | Grünfeld | done: 20 lines |
 | Pirc | done: 22 lines |
-| English | next |
-| Catalan | |
+| English | done: 23 lines |
+| Catalan | next |
 
 The larger counts are from before the limit of 20. The extra lines are still in the data files,
 hidden from the site. `npm run frequency` picks the 20 and writes `src/data/shown.json`; to show
