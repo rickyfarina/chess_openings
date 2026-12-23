@@ -1,7 +1,7 @@
 # Chess Openings Trainer
 
 Learn chess openings, drill them from memory, and see the plans that follow.
-18 openings, 1,008 lines. They are being built out in depth one at a time:
+18 openings, 1,282 lines. They are being built out in depth one at a time:
 see [docs/ADDING_LINES.md](docs/ADDING_LINES.md). Works on phone and laptop, and
 offline after the first visit.
 

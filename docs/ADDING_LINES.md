@@ -15,8 +15,8 @@ together. One opening is done at a time, in the order below.
 | Queen's Gambit | done: 161 lines |
 | 1...e5 (Black) | done: 220 lines |
 | Caro-Kann | done: 289 lines |
-| French | next |
-| Najdorf | |
+| French | done: 281 lines |
+| Najdorf | next |
 | Scandinavian | |
 | Slav | |
 | Queen's Gambit Declined | |
