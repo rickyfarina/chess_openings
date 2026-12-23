@@ -17,8 +17,8 @@ together. One opening is done at a time, in the order below.
 | Caro-Kann | done: 289 lines |
 | French | done: 281 lines |
 | Najdorf | done: 398 lines |
-| Scandinavian | next |
-| Slav | |
+| Scandinavian | done: 294 lines |
+| Slav | next |
 | Queen's Gambit Declined | |
 | Nimzo-Indian | |
 | King's Indian | |
@@ -67,5 +67,9 @@ together. One opening is done at a time, in the order below.
 
    An opening is done when `verify` reports 0 problems and `gaps` lists nothing at 1% or
    more, and every plausible move from `mistakes` is covered (for openings with under 100 sample games, use judgement).
+
+   If the only flag left names the played move itself as the better one (Scandinavian
+   5...Bxf3 at the default 0.7 seconds a move), re-run the whole opening with
+   `MOVE_TIME_MS=1500`. That run must report 0 problems; fix anything new it finds.
 9. Update the queue above and the line count in `README.md`, commit, push to `main`, and
    check that the published site has the new lines.
