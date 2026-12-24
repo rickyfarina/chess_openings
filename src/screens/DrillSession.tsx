@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Analysis } from '../components/Analysis'
 import { Board } from '../components/Board'
 import { MomentCard, Plans } from '../components/Middlegame'
 import { Scoresheet } from '../components/Scoresheet'
@@ -39,7 +40,7 @@ interface DrillProps {
   onNext?: () => void
 }
 
-type Feedback = { tone: 'good' | 'bad' | 'info'; title: string; text?: string }
+type Feedback = { tone: 'good' | 'bad' | 'info'; title: string; text?: string; tried?: string }
 
 function Drill({ line, back, hideName, position, onRepeat, onNext }: DrillProps) {
   const [ply, setPly] = useState(0)
@@ -47,6 +48,8 @@ function Drill({ line, back, hideName, position, onRepeat, onNext }: DrillProps)
   const [help, setHelp] = useState<'none' | 'hint' | 'answer'>('none')
   const [feedback, setFeedback] = useState<Feedback>()
   const recorded = useRef(false)
+  /** Moves on the analysis board while it is open, else null. */
+  const [analysing, setAnalysing] = useState<string[] | null>(null)
 
   const done = ply === line.moves.length
   const yourTurn = !done && isYourPly(line, ply)
@@ -68,10 +71,10 @@ function Drill({ line, back, hideName, position, onRepeat, onNext }: DrillProps)
 
   const markMissed = () => setMissed((before) => new Set(before).add(ply))
 
-  const showAnswer = (title: string) => {
+  const showAnswer = (title: string, tried?: string) => {
     markMissed()
     setHelp('answer')
-    setFeedback({ tone: 'bad', title })
+    setFeedback({ tone: 'bad', title, tried })
   }
 
   const onMove = (san: string) => {
@@ -87,13 +90,13 @@ function Drill({ line, back, hideName, position, onRepeat, onNext }: DrillProps)
         text: verdict.names.length <= 3 ? verdict.names.join(', ') : undefined,
       })
     } else if (missed.has(ply)) {
-      showAnswer(`The move is ${expected}`)
+      showAnswer(`The move is ${expected}`, san)
     } else {
       markMissed()
       setFeedback(
         verdict.type === 'known-mistake'
-          ? { tone: 'bad', title: `${san} is a mistake`, text: verdict.moment.why }
-          : { tone: 'bad', title: `${san} isn't the move` },
+          ? { tone: 'bad', title: `${san} is a mistake`, text: verdict.moment.why, tried: san }
+          : { tone: 'bad', title: `${san} isn't the move`, tried: san },
       )
     }
   }
@@ -105,6 +108,10 @@ function Drill({ line, back, hideName, position, onRepeat, onNext }: DrillProps)
   }
 
   const answer = yourTurn && help !== 'none' ? moveSquares(line.fens[ply], expected) : null
+
+  if (analysing) {
+    return <Analysis line={line} start={analysing} onClose={() => setAnalysing(null)} />
+  }
 
   return (
     <main className="workspace">
@@ -173,6 +180,15 @@ function Drill({ line, back, hideName, position, onRepeat, onNext }: DrillProps)
               <div className={`note ${feedback.tone}`}>
                 <h2>{feedback.title}</h2>
                 {feedback.text && <p>{feedback.text}</p>}
+                {feedback.tried && (
+                  <button
+                    type="button"
+                    className="button small"
+                    onClick={() => setAnalysing([...line.moves.slice(0, ply), feedback.tried!])}
+                  >
+                    Why not {feedback.tried}?
+                  </button>
+                )}
               </div>
             )}
           </div>

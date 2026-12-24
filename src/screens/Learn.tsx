@@ -1,5 +1,6 @@
 import { Chess } from 'chess.js'
 import { useEffect, useMemo, useState } from 'react'
+import { Analysis } from '../components/Analysis'
 import { Board } from '../components/Board'
 import { MomentCard, Plans } from '../components/Middlegame'
 import { Scoresheet } from '../components/Scoresheet'
@@ -23,6 +24,9 @@ export function Learn({ line }: { line: Line }) {
     return { sans, fens: [chess.fen(), ...sans.map((san) => (chess.move(san), chess.fen()))] }
   }, [line, moment, momentPly])
 
+  /** Moves on the analysis board while it is open, else null. */
+  const [analysing, setAnalysing] = useState<string[] | null>(null)
+
   const inMoment = aside !== null
   const fens = inMoment ? momentTrack.fens : line.fens
   const at = inMoment ? aside : step
@@ -31,7 +35,7 @@ export function Learn({ line }: { line: Line }) {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.altKey || e.ctrlKey || e.metaKey) return
+      if (analysing || e.altKey || e.ctrlKey || e.metaKey) return
       if (e.key === 'ArrowRight') go(at + 1)
       else if (e.key === 'ArrowLeft') go(at - 1)
       else return
@@ -44,6 +48,13 @@ export function Learn({ line }: { line: Line }) {
   const san = at > 0 ? (inMoment ? momentTrack.sans[at - 1] : line.moves[at - 1]) : null
   const ply = inMoment ? momentPly + at - 1 : at - 1
   const finished = !inMoment && step === last
+  const played = inMoment
+    ? [...line.moves.slice(0, momentPly), ...momentTrack.sans.slice(0, at)]
+    : line.moves.slice(0, at)
+
+  if (analysing) {
+    return <Analysis line={line} start={analysing} onClose={() => setAnalysing(null)} />
+  }
 
   return (
     <main className="workspace">
@@ -60,6 +71,12 @@ export function Learn({ line }: { line: Line }) {
           side={line.side}
           lastMove={san ? moveSquares(fens[at - 1], san) : undefined}
           arrows={finished ? line.arrows : []}
+          mover={played.length % 2 ? 'black' : 'white'}
+          onMove={(move) => {
+            const next = inMoment ? momentTrack.sans[at] : line.moves[at]
+            if (move === next) go(at + 1)
+            else setAnalysing([...played, move])
+          }}
         />
         <div className="row controls">
           <button type="button" className="button" disabled={at === 0} onClick={() => go(at - 1)}>
@@ -77,6 +94,9 @@ export function Learn({ line }: { line: Line }) {
               Next
             </button>
           )}
+          <button type="button" className="button" onClick={() => setAnalysing(played)}>
+            Analyse
+          </button>
         </div>
       </div>
 

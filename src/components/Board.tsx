@@ -15,18 +15,19 @@ interface BoardProps {
   arrows?: string[]
   /** Square to point out, for hints. */
   highlight?: string
-  /** When set, the trained side's pieces can be moved. */
+  /** When set, pieces can be moved: the trained side's, or those of `mover`. */
   onMove?: (san: string) => void
+  mover?: Side
 }
 
 const reducedMotion =
   typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-export function Board({ fen, side, lastMove, arrows = [], highlight, onMove }: BoardProps) {
+export function Board({ fen, side, lastMove, arrows = [], highlight, onMove, mover = side }: BoardProps) {
   const [picked, setPicked] = useState<{ square: string; fen: string } | null>(null)
   // A selection only counts for the position it was made in.
   const selected = onMove && picked?.fen === fen ? picked.square : null
-  const own = side === 'white' ? 'w' : 'b'
+  const own = mover === 'white' ? 'w' : 'b'
 
   const attempt = (from: string, to: string) => {
     const san = toSan(fen, from, to)

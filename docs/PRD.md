@@ -100,7 +100,18 @@ predictable, and with ~120 lines the extra precision would not be noticeable.
 - Progress is stored in the browser on that device. It can be exported to a file
   and imported on another device.
 
-### 5.5 Platform and quality
+### 5.5 Analysis board
+
+- In Learn, playing any move other than the line's opens an analysis board with the engine's verdict on it: how good
+  it is, what best play leads to, and why, compared with the better move and the line's move.
+- *Analyse* opens the same board from any position. After a miss in a drill, *Why not ...?* does too.
+- Any move can be tried from there, and tapping a move in a continuation plays up to it. *Back to the line* returns
+  to the same place.
+- Stockfish (lite build, 1.8 MB, in `public/engine`) runs in the browser, so it is free and works offline.
+- Reasons are worked out from the positions, not written by hand: material, mate, castling, pawn structure, bishop
+  pair, development, and pieces that have to move again. When none applies, it says so.
+
+### 5.6 Platform and quality
 
 - Website that works on phone and laptop, installable to the iPhone home screen.
 - Works offline after the first load.

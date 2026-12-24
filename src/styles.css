@@ -61,6 +61,7 @@ a { color: inherit; }
 .meta { color: var(--muted); font-size: 0.9rem; }
 .row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
 
+button.back { border: 0; padding: 0; background: none; font: inherit; font-weight: 600; cursor: pointer; }
 .back {
   display: inline-flex; align-items: center; min-height: 44px;
   color: var(--green); font-weight: 600; text-decoration: none;
@@ -180,6 +181,18 @@ progress { width: 100%; max-width: 12rem; height: 6px; accent-color: var(--green
 .scoresheet button:focus-visible { outline-offset: -3px; }
 .scoresheet [aria-current] { background: var(--info-bg); }
 .scoresheet .missed { color: var(--red); text-decoration: underline wavy; text-underline-offset: 3px; }
+
+/* Analysis */
+.note .button { justify-self: start; margin-top: 0.3rem; }
+.sequence { display: flex; flex-wrap: wrap; margin-left: -0.35rem; font-variant-numeric: tabular-nums; }
+.sequence button {
+  min-height: 36px; padding: 0.1rem 0.35rem; border: 0; border-radius: 4px;
+  background: none; color: var(--pen); font: inherit; font-weight: 600; cursor: pointer;
+}
+@media (hover: hover) { .sequence button:hover { text-decoration: underline; } }
+.candidates { display: grid; gap: 0.4rem; min-height: 12.6rem; align-content: start; }
+.candidates li { display: grid; grid-template-columns: 3.4rem 1fr; align-items: baseline; border-top: 1px solid var(--rule); }
+.score { font-weight: 700; font-variant-numeric: tabular-nums; }
 
 @media (min-width: 56rem) {
   .workspace { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem 2rem; padding-top: 1rem; }
